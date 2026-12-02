@@ -372,5 +372,28 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {% if template.name == 'index' %}
+      <style>
+        :root { --tejesta-home-gutter: 22px; }
+        @media screen and (min-width: 1200px) {
+          :root { --tejesta-home-gutter: 40px; }
+        }
+        #MainContent > .shopify-section:not([id$="__image_banner"]) {
+          margin-inline: var(--tejesta-home-gutter);
+        }
+        #MainContent .tejesta-seven-styles,
+        #MainContent > .shopify-section > [id^="TejestaStory-"],
+        #MainContent [id^="TejestaCollectionSeven-"] .tejesta-collection-seven__inner {
+          padding-inline: 0;
+        }
+        .header-wrapper > header.header.page-width,
+        .tejesta-footer > .tejesta-footer__inner.page-width {
+          width: 100%;
+          max-width: none;
+          padding-inline: var(--tejesta-home-gutter);
+        }
+      </style>
+    {% endif %}
+
   </body>
 </html>
