@@ -560,6 +560,48 @@ customElements.define('menu-drawer', MenuDrawer);
 class HeaderDrawer extends MenuDrawer {
   constructor() {
     super();
+
+    // Keep the drawer's scroll state independent from the document and submenus.
+    this.drawerScrollContainers = [
+      this.querySelector('#menu-drawer'),
+      this.querySelector('.menu-drawer__navigation-container'),
+    ].filter(Boolean);
+    this.drawerScrollContainers.forEach((container) => {
+      container.addEventListener('scroll', () => this.updateDrawerCloseVisibility(), { passive: true });
+    });
+
+    // Scope this behavior to the header drawer; preserve the summary's overlay
+    // and keyboard access, even when its close icon is visually hidden.
+    if (!document.getElementById('header-drawer-scroll-style')) {
+      const style = document.createElement('style');
+      style.id = 'header-drawer-scroll-style';
+      style.textContent = `
+        header-drawer > details[open][data-drawer-scrolled] > summary .icon-close {
+          opacity: 0;
+          pointer-events: none;
+        }
+        header-drawer > details[open][data-drawer-scrolled] > summary:focus-visible .icon-close,
+        header-drawer > details[open][data-drawer-scrolled] > summary.focused .icon-close {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  }
+
+  updateDrawerCloseVisibility() {
+    this.mainDetailsToggle.toggleAttribute(
+      'data-drawer-scrolled',
+      this.drawerScrollContainers.some((container) => container.scrollTop > 1)
+    );
+  }
+
+  resetDrawerScroll() {
+    this.drawerScrollContainers.forEach((container) => {
+      container.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    this.updateDrawerCloseVisibility();
   }
 
   openMenuDrawer(summaryElement) {
@@ -573,6 +615,7 @@ class HeaderDrawer extends MenuDrawer {
     this.header.classList.add('menu-open');
 
     setTimeout(() => {
+      this.resetDrawerScroll();
       this.mainDetailsToggle.classList.add('menu-opening');
     });
 
