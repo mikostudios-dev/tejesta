@@ -25,10 +25,115 @@
             "button_link": "shopify://collections",
             "button_style_secondary": true
           }
+        },
+        "hero_option_bqk6cD": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/hero-2-horizontal-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
+        },
+        "hero_option_Yw883n": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/house-call-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
+        },
+        "hero_option_3Uzjc9": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/running-lines-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
+        },
+        "hero_option_Xby7g6": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/tejesta-mexico-fall-2024-no-logo-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
+        },
+        "hero_option_K87F9Q": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/tejesta-chasing-eyes-hq-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
+        },
+        "hero_option_TWqijb": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/tejesta-pure-pulp-hq-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
+        },
+        "hero_option_xfg9hr": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/the-audition-web.mp4",
+            "image": "shopify://shop_images/HERO_NINETYrv.png",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "shopify://collections",
+            "button_style_secondary": true
+          }
         }
       },
       "block_order": [
-        "hero_option_rJWXCi"
+        "hero_option_rJWXCi",
+        "hero_option_bqk6cD",
+        "hero_option_Yw883n",
+        "hero_option_3Uzjc9",
+        "hero_option_Xby7g6",
+        "hero_option_K87F9Q",
+        "hero_option_TWqijb",
+        "hero_option_xfg9hr"
       ],
       "settings": {
         "image_overlay_opacity": 0,
