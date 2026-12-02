@@ -93,9 +93,20 @@
           <div class="banner__media banner__media--video media{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
             <template data-hero-video>
             {{
+              block.settings.video.preview_image
+              | image_url: width: 1920
+              | image_tag:
+                class: 'tejesta-hero-poster',
+                widths: '375, 550, 750, 1100, 1500, 1920',
+                sizes: '100vw',
+                loading: 'eager',
+                fetchpriority: 'high',
+                alt: ''
+            }}
+            {{
               block.settings.video
               | video_tag:
-                image_size: '3840x',
+                image_size: '1920x',
                 autoplay: false,
                 preload: 'none',
                 loop: true,
@@ -189,10 +200,24 @@
           video.querySelectorAll('source').forEach((source) => source.removeAttribute('src'));
           video.load();
           video.remove();
+          option.querySelector('.tejesta-hero-poster')?.remove();
         } else if (active && template && !video) {
           template.parentNode.appendChild(template.content.cloneNode(true));
           video = option.querySelector('video');
           video.muted = true;
+          video.style.opacity = '0';
+          const reveal = () => {
+            if (!video.isConnected || !option.classList.contains('is-active')) return;
+            video.style.opacity = '1';
+            option.querySelector('.tejesta-hero-poster')?.remove();
+          };
+          video.addEventListener('playing', () => {
+            if (video.requestVideoFrameCallback) {
+              video.requestVideoFrameCallback(reveal);
+            } else {
+              requestAnimationFrame(reveal);
+            }
+          }, { once: true });
           video.play().catch(() => {});
         }
       });
