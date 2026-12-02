@@ -12,6 +12,19 @@
     "image_banner": {
       "type": "tejesta-random-image-banner",
       "blocks": {
+        "hero_option_TabNx7": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/web-hq-tejesta-web.mp4",
+            "heading": "",
+            "heading_size": "h0",
+            "text": "",
+            "text_style": "body",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": true
+          }
+        },
         "hero_option_adqwqE": {
           "type": "hero_option",
           "settings": {
@@ -139,6 +152,7 @@
         }
       },
       "block_order": [
+        "hero_option_TabNx7",
         "hero_option_adqwqE",
         "hero_option_rJWXCi",
         "hero_option_bqk6cD",
