@@ -570,6 +570,14 @@ class HeaderDrawer extends MenuDrawer {
       container.addEventListener('scroll', () => this.updateDrawerCloseVisibility(), { passive: true });
     });
 
+    const closeControl = this.mainDetailsToggle.querySelector('summary');
+    closeControl.addEventListener('focus', () => {
+      this.mainDetailsToggle.setAttribute('data-drawer-close-focused', '');
+    });
+    closeControl.addEventListener('blur', () => {
+      this.mainDetailsToggle.removeAttribute('data-drawer-close-focused');
+    });
+
     // Scope this behavior to the header drawer; preserve the summary's overlay
     // and keyboard access, even when its close icon is visually hidden.
     if (!document.getElementById('header-drawer-scroll-style')) {
@@ -580,8 +588,8 @@ class HeaderDrawer extends MenuDrawer {
           opacity: 0;
           pointer-events: none;
         }
-        header-drawer > details[open][data-drawer-scrolled] > summary:focus-visible .icon-close,
-        header-drawer > details[open][data-drawer-scrolled] > summary.focused .icon-close {
+        header-drawer > details[open][data-drawer-scrolled][data-drawer-close-focused] > summary:focus-visible .icon-close,
+        header-drawer > details[open][data-drawer-scrolled][data-drawer-close-focused] > summary.focused .icon-close {
           opacity: 1;
           pointer-events: auto;
         }
@@ -591,6 +599,7 @@ class HeaderDrawer extends MenuDrawer {
   }
 
   updateDrawerCloseVisibility() {
+    this.mainDetailsToggle.removeAttribute('data-drawer-close-focused');
     this.mainDetailsToggle.toggleAttribute(
       'data-drawer-scrolled',
       this.drawerScrollContainers.some((container) => container.scrollTop > 1)
