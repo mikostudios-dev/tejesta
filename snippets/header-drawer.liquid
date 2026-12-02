@@ -261,41 +261,33 @@
                 </li>
               {%- endif -%}
             </ul>
-            <div class="menu-drawer__subscribe">
+            <div class="menu-drawer__subscribe" style="background: transparent;">
               <div class="menu-drawer__subscribe-divider" aria-hidden="true"><span></span><span></span><span></span></div>
 
               <h2 class="menu-drawer__subscribe-heading">Subscribe</h2>
               {%- form 'customer', id: 'ContactDrawer', class: 'menu-drawer__subscribe-form', data-shopify-captcha: 'true' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
-                <div class="menu-drawer__subscribe-field">
+                <div class="menu-drawer__subscribe-field" style="background: transparent;">
+                  {%- assign drawer_success = false -%}
                   {%- if form.posted_successfully? and form.errors == blank -%}
-                    <span class="menu-drawer__subscribe-input" id="ContactDrawer-success" data-newsletter-success role="status" tabindex="-1">Thank you!</span>
-                  {%- else -%}
-                    <label class="visually-hidden" for="NewsletterDrawer--{{ section.id }}">
-                      {{ 'newsletter.label' | t }}
-                    </label>
-                    <input
-                      id="NewsletterDrawer--{{ section.id }}"
-                      type="email"
-                      name="contact[email]"
-                      class="menu-drawer__subscribe-input"
-                      value="{{ form.email }}"
-                      aria-required="true"
-                      autocorrect="off"
-                      autocapitalize="off"
-                      autocomplete="email"
-                      {% if form.errors %}
-                        autofocus
-                        aria-invalid="true"
-                        aria-describedby="ContactDrawer-error"
-                      {% endif %}
-                      placeholder="Email"
-                      required
-                    >
-                    <button type="submit" class="menu-drawer__subscribe-submit" name="commit">
-                      Submit
-                    </button>
+                    {%- assign drawer_success = true -%}
                   {%- endif -%}
+                  <label class="visually-hidden" for="NewsletterDrawer--{{ section.id }}">
+                    {% if drawer_success %}Subscription confirmation{% else %}{{ 'newsletter.label' | t }}{% endif %}
+                  </label>
+                  <input
+                    id="NewsletterDrawer--{{ section.id }}"
+                    class="menu-drawer__subscribe-input"
+                    {% if drawer_success %}
+                      type="text" value="Thank you!" readonly data-newsletter-success
+                    {% else %}
+                      type="email" name="contact[email]" value="{{ form.email | escape }}"
+                      aria-required="true" autocorrect="off" autocapitalize="off" autocomplete="email"
+                      placeholder="Email" required
+                      {% if form.errors %}autofocus aria-invalid="true" aria-describedby="ContactDrawer-error"{% endif %}
+                    {% endif %}
+                  >
+                  <button type="submit" class="menu-drawer__subscribe-submit" name="commit" {% if drawer_success %}disabled{% endif %}>Submit</button>
                 </div>
                 {%- if form.errors -%}
                   <small class="menu-drawer__subscribe-message form__message" id="ContactDrawer-error">
