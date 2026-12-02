@@ -36,3 +36,9 @@
 .related-products .card-wrapper:hover .media.media--hover-effect > img:first-child:only-child {
   transform: translateY(-50%);
 }
+
+@media screen and (max-width: 749px) {
+  tejesta-recommendations > [data-selection-mode] > li[data-recommendation-id]:nth-of-type(n + 3) {
+    display: none;
+  }
+}
