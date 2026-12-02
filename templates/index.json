@@ -12,6 +12,19 @@
     "image_banner": {
       "type": "tejesta-random-image-banner",
       "blocks": {
+        "hero_option_adqwqE": {
+          "type": "hero_option",
+          "settings": {
+            "video": "shopify://files/videos/the-portrait-web.mp4",
+            "heading": "New Releases",
+            "heading_size": "h0",
+            "text": "The Hopper - low, lean, and unscripted",
+            "text_style": "body",
+            "button_label": "SEE FOR YOURSELF",
+            "button_link": "",
+            "button_style_secondary": true
+          }
+        },
         "hero_option_rJWXCi": {
           "type": "hero_option",
           "settings": {
@@ -126,6 +139,7 @@
         }
       },
       "block_order": [
+        "hero_option_adqwqE",
         "hero_option_rJWXCi",
         "hero_option_bqk6cD",
         "hero_option_Yw883n",
