@@ -15,6 +15,7 @@
         "hero_option_rJWXCi": {
           "type": "hero_option",
           "settings": {
+            "video": "shopify://files/videos/hero-1-horizontal-web.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -258,6 +259,8 @@
         "image": "shopify://shop_images/SUN_COLLECTION_PHOTO.webp",
         "heading": "Spring-Summer 27",
         "text": "",
+        "top_caption": "Coming Soon",
+        "bottom_caption": "Subscribe for more information",
         "color_scheme": "scheme-1"
       }
     },
