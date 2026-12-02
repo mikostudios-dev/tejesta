@@ -25,7 +25,7 @@
     #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__media { position:relative; width:100%; aspect-ratio:1 / 1; align-self:start; }
     #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__image { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
     {% if section.id contains '__split_signup' %}
-      #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__content { display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; gap:2.4rem; padding:3.2rem clamp(2.4rem,5vw,7.2rem); background:#fff; }
+      #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__content { display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; gap:2.4rem; padding:3.2rem clamp(2.4rem,5vw,7.2rem); background:transparent; }
       #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__center { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; padding:2.4rem 0; }
       #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__caption { margin:0; font-family:var(--font-body-family); font-size:1.1rem; line-height:1.5; letter-spacing:0.16em; text-transform:uppercase; overflow-wrap:anywhere; }
       @media(max-width:749px) {
@@ -52,15 +52,32 @@
       {% if section.settings.text != blank %}<div class="tejesta-split-signup__copy rte">{{ section.settings.text }}</div>{% endif %}
       {% form 'customer', id: form_id, data-shopify-captcha: 'true' %}
         <input type="hidden" name="contact[tags]" value="newsletter">
-        {% if form.posted_successfully? %}
-          <p class="tejesta-split-signup__message" id="{{ form_id }}-success" role="status" tabindex="-1" autofocus>Thank you</p>
-        {% else %}
           <div class="tejesta-split-signup__field">
             <label class="visually-hidden" for="{{ form_id }}-email">Email address</label>
             <input id="{{ form_id }}-email" type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="Email address" autocomplete="email" autocorrect="off" autocapitalize="off" required {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-error" autofocus{% endif %}>
             <button type="submit" name="commit" aria-label="Subscribe"><span aria-hidden="true">→</span></button>
           </div>
-        {% endif %}
+        {% if form.posted_successfully? and form.errors == blank %}
+            <script>
+              (() => {
+                const form = document.currentScript.closest('form');
+                if (location.hash !== '#' + form.id) return;
+                const input = form.elements.namedItem('contact[email]');
+                input.type = 'text';
+                input.removeAttribute('name');
+                input.removeAttribute('required');
+                input.removeAttribute('aria-required');
+                input.autocomplete = 'off';
+                input.value = 'Thank you!';
+                input.readOnly = true;
+                input.setAttribute('aria-label', 'Subscription confirmation');
+                form.querySelector('button[type="submit"]').disabled = true;
+                form.addEventListener('submit', event => event.preventDefault());
+                input.focus({ preventScroll: true });
+              })();
+            </script>
+            <noscript><p role="status">Thank you!</p></noscript>
+          {% endif %}
         {% if form.errors %}<div id="{{ form_id }}-error" class="tejesta-split-signup__message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
       {% endform %}
       {% if is_campaign_signup %}

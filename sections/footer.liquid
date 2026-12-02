@@ -58,7 +58,7 @@
         <h2 class="tejesta-footer__heading">{% if request.page_type == 'index' %}Subscribe{% else %}Stay Connected{% endif %}</h2>
         {%- form 'customer', id: 'ContactFooter', class: 'tejesta-footer__form' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
-          <div class="tejesta-footer__field">
+          <div class="tejesta-footer__field" style="background: transparent;">
             <label class="visually-hidden" for="NewsletterForm--{{ section.id }}">
               {{ 'newsletter.label' | t }}
             </label>
@@ -76,8 +76,6 @@
                 autofocus
                 aria-invalid="true"
                 aria-describedby="ContactFooter-error"
-              {% elsif form.posted_successfully? %}
-                aria-describedby="ContactFooter-success"
               {% endif %}
               placeholder="Email"
               required
@@ -92,11 +90,27 @@
               {{ form.errors.messages.email -}}
             </small>
           {%- endif -%}
-          {%- if form.posted_successfully? -%}
-            <h3 class="tejesta-footer__message tejesta-footer__message--success" id="ContactFooter-success" tabindex="-1" autofocus>
-              {{- 'newsletter.success' | t }}
-            </h3>
-          {%- endif -%}
+          {% if form.posted_successfully? and form.errors == blank %}
+            <script>
+              (() => {
+                const form = document.currentScript.closest('form');
+                if (location.hash !== '#' + form.id) return;
+                const input = form.elements.namedItem('contact[email]');
+                input.type = 'text';
+                input.removeAttribute('name');
+                input.removeAttribute('required');
+                input.removeAttribute('aria-required');
+                input.autocomplete = 'off';
+                input.value = 'Thank you!';
+                input.readOnly = true;
+                input.setAttribute('aria-label', 'Subscription confirmation');
+                form.querySelector('button[type="submit"]').disabled = true;
+                form.addEventListener('submit', event => event.preventDefault());
+                input.focus({ preventScroll: true });
+              })();
+            </script>
+            <noscript><p role="status">Thank you!</p></noscript>
+          {% endif %}
         {%- endform -%}
 
       </div>
