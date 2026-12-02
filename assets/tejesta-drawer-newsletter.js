@@ -28,9 +28,6 @@
       response.focus();
       response.scrollIntoView({block: 'nearest'});
     };
-    if (success) {
-      form.querySelector('.menu-drawer__subscribe-field').hidden = true;
-    }
     if (pending) {
       if (!success && !error) {
         status.textContent = 'We could not confirm your subscription. Please try again or contact us.';
@@ -39,7 +36,11 @@
       // Wait for the theme's drawer custom element to be ready.
       customElements.whenDefined('header-drawer').then(showResponse);
     }
-    form.addEventListener('submit', () => {
+    form.addEventListener('submit', (event) => {
+      if (success) {
+        event.preventDefault();
+        return;
+      }
       try { sessionStorage.setItem(key, String(Date.now())); } catch (_) {}
       // No preventDefault, frame target, custom request, or CAPTCHA interception.
     });
