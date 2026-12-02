@@ -91,16 +91,19 @@
       >
         {%- if block.settings.video != blank -%}
           <div class="banner__media banner__media--video media{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+            <template data-hero-video>
             {{
               block.settings.video
               | video_tag:
                 image_size: '3840x',
-                autoplay: true,
+                autoplay: false,
+                preload: 'none',
                 loop: true,
                 controls: false,
                 muted: true,
                 playsinline: true
             }}
+            </template>
           </div>
         {%- elsif block.settings.image != blank -%}
           <div class="banner__media media{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
@@ -165,7 +168,7 @@
   {%- endfor -%}
 </div>
 
-<script src="{{ 'tejesta-daily-hero.js' | asset_url }}"></script>
+<script id="TejestaDailyHeroScript-{{ section.id }}" src="{{ 'tejesta-daily-hero.js' | asset_url }}" defer></script>
 <script>
   (() => {
     const section = document.getElementById('TejestaRandomBanner-{{ section.id }}');
@@ -176,15 +179,36 @@
 
     const showOption = (selectedOption) => {
       options.forEach((option) => {
-        option.classList.toggle('is-active', option === selectedOption);
+        const active = option === selectedOption;
+        option.classList.toggle('is-active', active);
+        const template = option.querySelector('template[data-hero-video]');
+        let video = option.querySelector('video');
+        if (!active && video) {
+          video.pause();
+          video.removeAttribute('src');
+          video.querySelectorAll('source').forEach((source) => source.removeAttribute('src'));
+          video.load();
+          video.remove();
+        } else if (active && template && !video) {
+          template.parentNode.appendChild(template.content.cloneNode(true));
+          video = option.querySelector('video');
+          video.muted = true;
+          video.play().catch(() => {});
+        }
       });
     };
 
     if (!window.Shopify || !window.Shopify.designMode) {
-      window.TejestaDailyHero(section, options, showOption);
+      const selectDaily = () => window.TejestaDailyHero(section, options, showOption);
+      if (window.TejestaDailyHero) {
+        selectDaily();
+      } else {
+        document.getElementById('TejestaDailyHeroScript-{{ section.id }}').addEventListener('load', selectDaily, { once: true });
+      }
       return;
     }
 
+    showOption(options.find((option) => option.classList.contains('is-active')) || options[0]);
     section.classList.add('is-ready');
 
     section.addEventListener('shopify:block:select', (event) => {
@@ -485,3 +509,4 @@
   ]
 }
 {% endschema %}
+
