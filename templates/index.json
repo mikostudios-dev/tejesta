@@ -29,11 +29,11 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/the-portrait-web.mp4",
-            "heading": "New Releases",
+            "heading": "",
             "heading_size": "h0",
-            "text": "The Hopper - low, lean, and unscripted",
+            "text": "The Hopper - low, lea, and unscripted",
             "text_style": "body",
-            "button_label": "SEE FOR YOURSELF",
+            "button_label": "",
             "button_link": "",
             "button_style_secondary": true
           }
