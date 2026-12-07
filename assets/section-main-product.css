@@ -1671,12 +1671,12 @@ a.product__text {
 .product--tejesta-pdp .product__accordion summary::after {
   content: '';
   flex: 0 0 auto;
-  width: 1.04rem;
+  width: calc(1.04rem + 2px);
   height: 1.04rem;
   margin: 0 0 0 1rem;
   background-color: rgb(var(--color-foreground));
-  -webkit-mask: url('tejesta-product-expand.svg') center / contain no-repeat;
-  mask: url('tejesta-product-expand.svg') center / contain no-repeat;
+  -webkit-mask: url('tejesta-product-expand.svg') center / 1.04rem 1.04rem no-repeat;
+  mask: url('tejesta-product-expand.svg') center / 1.04rem 1.04rem no-repeat;
 }
 
 .product--tejesta-pdp .product__accordion details[open] > summary::after {
