@@ -303,7 +303,7 @@
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
                 <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
-                  <details id="Details-{{ block.id }}-{{ section.id }}">
+                  <details id="Details-{{ block.id }}-{{ section.id }}" name="ProductAccordion-{{ section.id }}" ontoggle="this.querySelector('summary').setAttribute('aria-expanded', this.open)">
                     <summary>
                       <div class="summary__title">
                         {% render 'icon-accordion', icon: block.settings.icon %}
@@ -325,7 +325,7 @@
                   class="product__accordion accordion quick-add-hidden{% if has_variant_details == false and legacy_description_details == blank %} hidden{% endif %}"
                   {{ block.shopify_attributes }}
                 >
-                  <details id="Details-{{ block.id }}-{{ section.id }}">
+                  <details id="Details-{{ block.id }}-{{ section.id }}" name="ProductAccordion-{{ section.id }}" ontoggle="this.querySelector('summary').setAttribute('aria-expanded', this.open)">
                     <summary>
                       <div class="summary__title">
                         <h2 class="h4 accordion__title">
