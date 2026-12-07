@@ -392,7 +392,7 @@
         "text": "<p>Frames shaped for light, considered in every detail.</p>",
         "button_label": "Shop Sunglasses",
         "button_link": "/collections/all?type=sunglasses",
-        "image_position": "right",
+        "image_position": "left",
         "image": "shopify://shop_images/TEJESTA_VAQUERO_BANNER_HOME_PAGE.webp",
         "color_scheme": "scheme-1"
       }
@@ -413,7 +413,7 @@
         "text": "<p>Made with the same intention, now in service of clarity.</p>",
         "button_label": "Shop Optical",
         "button_link": "/collections/all?type=optical",
-        "image_position": "left",
+        "image_position": "right",
         "image": "shopify://shop_images/OPTICAL_COLLECTION_PHOTO.webp",
         "color_scheme": "scheme-1"
       }
