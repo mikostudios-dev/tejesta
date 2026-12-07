@@ -116,34 +116,37 @@
       });
     };
 
-    // Only the Collection Seven editorial view changes order; Reset restores the source order.
-    const sevenRxFamilies = new Map([
-      ['hopkins-rx', 'hopkins'], ['ninety-rx', 'ninety'],
-      ['erte-rx', 'erte'], ['taiga-rx', 'taiga'],
-    ]);
-    const orderedItemsFor = (state) => {
-      if (state.collection !== 'collection-7') return items;
-      const seven = items.filter((item) => item.matches('[data-tejesta-editorial-product]')
-        && item.dataset.tejestaFilterCollection === 'collection-7');
-      const familyKey = (item) => item.querySelector('[data-family-key]')?.dataset.familyKey;
-      const sun = seven.filter((item) => item.dataset.tejestaFilterType === 'sunglasses');
-      const sunRank = new Map(sun.map((item, index) => [familyKey(item), index]));
-      const optical = seven.filter((item) => item.dataset.tejestaFilterType === 'optical');
-      optical.sort((a, b) => {
-        const aRank = sunRank.get(sevenRxFamilies.get(familyKey(a))) ?? Infinity;
-        const bRank = sunRank.get(sevenRxFamilies.get(familyKey(b))) ?? Infinity;
-        return aRank - bRank || seven.indexOf(a) - seven.indexOf(b);
+    // Style keys identify families. Optical keys use the same key with an -rx suffix.
+    const familyKey = (item) => item.querySelector('[data-family-key]')?.dataset.familyKey;
+    const orderEditorialCards = () => {
+      const editorial = items.filter((item) => item.matches('[data-tejesta-editorial-product]'));
+      if (!editorial.length) return items;
+
+      const sun = editorial.filter((item) => item.dataset.tejestaFilterType === 'sunglasses');
+      const sunRank = new Map();
+      sun.forEach((item, index) => {
+        const key = familyKey(item);
+        if (key && !sunRank.has(key) && !item.hasAttribute('data-tejesta-non-primary')) {
+          sunRank.set(key, index);
+        }
       });
-      const other = seven.filter((item) => !sun.includes(item) && !optical.includes(item));
-      const orderedSeven = [...sun, ...optical, ...other];
-      const sevenSet = new Set(seven);
+      const optical = editorial.filter((item) => item.dataset.tejestaFilterType === 'optical');
+      const opticalRank = (item) => {
+        const key = familyKey(item);
+        return key?.endsWith('-rx') ? sunRank.get(key.slice(0, -3)) ?? Infinity : Infinity;
+      };
+      // A stable sort preserves the source order of RX styles without a Sun counterpart.
+      optical.sort((a, b) => opticalRank(a) - opticalRank(b) || 0);
+      const other = editorial.filter((item) => !sun.includes(item) && !optical.includes(item));
+      const sorted = [...sun, ...optical, ...other];
+      const editorialSet = new Set(editorial);
       let next = 0;
-      return items.map((item) => sevenSet.has(item) ? orderedSeven[next++] : item);
+      return items.map((item) => editorialSet.has(item) ? sorted[next++] : item);
     };
 
     function applyFilters({ updateUrl = true } = {}) {
       const state = getState();
-      const orderedItems = orderedItemsFor(state);
+      const orderedItems = orderEditorialCards();
       const currentItems = Array.from(grid.querySelectorAll('[data-tejesta-filter-card]'));
       if (orderedItems.some((item, index) => item !== currentItems[index])) {
         orderedItems.forEach((item) => grid.appendChild(item));
