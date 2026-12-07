@@ -534,7 +534,7 @@
     "our_story_intro": {
       "type": "tejesta-story-intro",
       "settings": {
-        "text": "<p>Tejesta is a design-centered eyewear brand based in Miami, FL, inspired by a diverse range of influences and driven by a vision to create collectible, wearable art. Our spectacles are crafted for those who seek distinction and quality, embodying the rugged spirit of the American West and the elegance of Art Deco.</p>",
+        "text": "<p>Tejesta is eyewear born at the intersection of Miami and the American Southwest. Inspired by Art Deco and the quiet honesty of the desert, each frame balances expression and restraint. Designed with intention and respect for craft, Tejesta reflects a belief that true design lives in contrast.</p>",
         "link_label": "Read More",
         "link": "/pages/journey",
         "color_scheme": "scheme-1"
