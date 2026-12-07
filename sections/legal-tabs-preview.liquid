@@ -1,0 +1,46 @@
+{{ 'tejesta-policy-page.css' | asset_url | stylesheet_tag }}
+{{ 'legal-tabs-preview.css' | asset_url | stylesheet_tag }}
+<legal-tabs-preview class="tejesta-policy legal-tabs-preview color-{{ section.settings.color_scheme }} gradient">
+  <div class="tejesta-policy__inner">
+    <div class="tejesta-policy__sidebar">
+      <header class="tejesta-policy__header">
+        <h1 class="tejesta-policy__title">Legal &amp; Privacy</h1>
+        <nav class="legal-tabs-preview__nav" aria-label="Legal policies">
+          <a id="LegalPrivacyTab-{{ section.id }}" href="#legal-privacy" data-legal-tab>Privacy Policy</a>
+          <a id="LegalTermsTab-{{ section.id }}" href="#legal-terms" data-legal-tab>Terms of Use</a>
+          <a id="LegalShippingTab-{{ section.id }}" href="#legal-shipping-returns" data-legal-tab>Shipping and Returns</a>
+        </nav>
+      </header>
+      <div class="tejesta-policy__divider" aria-hidden="true">
+        <img class="tejesta-policy__divider-image" src="{{ 'tejesta-line-art-divider.png' | asset_url }}" width="5389" height="127" loading="lazy" alt="">
+      </div>
+    </div>
+    <div class="tejesta-policy__content">
+      <section id="legal-privacy" data-legal-panel aria-labelledby="LegalPrivacyTab-{{ section.id }}">
+        <h2 class="legal-tabs-preview__heading">Privacy Policy</h2>
+        <p class="tejesta-policy__updated">Last updated: August 2026</p>
+        {% render 'tejesta-policy-privacy' %}
+      </section>
+      <section id="legal-terms" data-legal-panel aria-labelledby="LegalTermsTab-{{ section.id }}">
+        <h2 class="legal-tabs-preview__heading">Terms of Use</h2>
+        <p class="tejesta-policy__updated">Last updated: August 2026</p>
+        {% render 'tejesta-policy-terms' %}
+      </section>
+      <section id="legal-shipping-returns" data-legal-panel aria-labelledby="LegalShippingTab-{{ section.id }}">
+        <h2 class="legal-tabs-preview__heading">Shipping and Returns</h2>
+        {% render 'tejesta-policy-shipping-returns' %}
+      </section>
+    </div>
+  </div>
+</legal-tabs-preview>
+<script src="{{ 'legal-tabs-preview.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "Legal tabs preview",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}
