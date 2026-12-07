@@ -38,6 +38,13 @@
         event.preventDefault();
         select(index);
       };
+      const closeDrawerForPolicyLink = event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest('header-drawer .menu-drawer__subscribe-nav a');
+        if (!link || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
+        if (!panels.some(panel => link.hash === '#' + panel.id)) return;
+        link.closest('header-drawer').querySelector('details[open] > summary')?.click();
+      };
       const keydown = event => {
         const index = tabs.indexOf(event.target);
         if (index < 0) return;
@@ -60,11 +67,13 @@
         panels[index].setAttribute('role', 'tabpanel');
         panels[index].tabIndex = 0;
       });
+      document.addEventListener('click', closeDrawerForPolicyLink);
       nav.addEventListener('click', click);
       nav.addEventListener('keydown', keydown);
       window.addEventListener('hashchange', sync);
       window.addEventListener('popstate', sync);
       this.cleanup = () => {
+        document.removeEventListener('click', closeDrawerForPolicyLink);
         nav.removeEventListener('click', click);
         nav.removeEventListener('keydown', keydown);
         window.removeEventListener('hashchange', sync);
