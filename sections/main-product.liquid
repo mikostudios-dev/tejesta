@@ -368,6 +368,7 @@
                       {%- if has_variant_details == false and legacy_description_details != blank -%}
                         {{ legacy_description_details }}
                       {%- endif -%}
+                      {%- render 'tejesta-frame-dimensions', product: product -%}
                     </div>
                   </details>
                 </div>
