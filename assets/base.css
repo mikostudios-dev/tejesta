@@ -3913,3 +3913,42 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+/* TEJESTA action hover: reuse the product frame fill. */
+@media (hover: hover) and (pointer: fine) {
+  .button--tejesta-frame:not(:where(.product--tejesta-pdp .product-form__submit, cart-drawer *, .menu-drawer *, :disabled, [aria-disabled='true'], .disabled)):hover {
+    color: #fff;
+  }
+
+  .button--tejesta-frame:not(:where(.product--tejesta-pdp .product-form__submit, cart-drawer *, .menu-drawer *, :disabled, [aria-disabled='true'], .disabled)):hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-sizing: border-box;
+    border: 12px solid transparent;
+    border-image: url('tejesta-control-fill.svg') 12 fill / 12px / 0 stretch;
+    pointer-events: none;
+  }
+
+  .button--tejesta-frame:not(:where(.product--tejesta-pdp .product-form__submit, cart-drawer *, .menu-drawer *, :disabled, [aria-disabled='true'], .disabled)):hover:focus-visible {
+    outline-color: #000;
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  :is(.button, .shopify-challenge__button, .customer button):not(:where(.button--tejesta-frame, .button--tertiary, .link, cart-drawer *, .menu-drawer *, :disabled, [aria-disabled='true'], .disabled)):hover {
+    background-color: #000;
+    background-clip: padding-box;
+    color: #fff;
+  }
+
+  .tejesta-split-signup__field button[type='submit']:not(:disabled, [aria-disabled='true'], .disabled):hover {
+    --tejesta-signup-submit-bg: #000;
+    --tejesta-signup-submit-color: #fff;
+  }
+
+  .tejesta-split-signup__field button[type='submit']:not(:disabled, [aria-disabled='true'], .disabled):hover:focus-visible {
+    --tejesta-signup-submit-outline: #000;
+    box-shadow: 0 0 0 2px #fff;
+  }
+}
