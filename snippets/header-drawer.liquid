@@ -5,6 +5,24 @@
   {% render 'header-drawer' %}
 {% endcomment %}
 
+<style>
+  /* Point 13: three flowing drawer blocks. */
+  #menu-drawer.menu-drawer--jon .menu-drawer__navigation-container {
+    display: grid;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    align-content: stretch;
+    overflow-y: auto;
+  }
+  #menu-drawer.menu-drawer--jon .menu-drawer__emblem-space {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  #menu-drawer.menu-drawer--jon .menu-drawer__emblem-space > .menu-drawer__emblem {
+    flex-shrink: 0;
+  }
+</style>
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
     <summary
@@ -137,8 +155,10 @@
                 </li>
               {%- endfor -%}
             </ul>
-            <img class="menu-drawer__emblem" src="{{ 'tejesta-menu-emblem.svg' | asset_url }}" width="618" height="618" alt="" aria-hidden="true" loading="eager">
           </nav>
+          <div class="menu-drawer__emblem-space">
+            <img class="menu-drawer__emblem" src="{{ 'tejesta-menu-emblem.svg' | asset_url }}" width="618" height="618" alt="" aria-hidden="true" loading="eager">
+          </div>
           <div class="menu-drawer__utility-links">
             {%- if localization.available_countries or localization.available_languages -%}
               <div class="menu-drawer__localization header-localization">
