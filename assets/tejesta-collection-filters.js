@@ -116,13 +116,43 @@
       });
     };
 
+    // Only the Collection Seven editorial view changes order; Reset restores the source order.
+    const sevenRxFamilies = new Map([
+      ['hopkins-rx', 'hopkins'], ['ninety-rx', 'ninety'],
+      ['erte-rx', 'erte'], ['taiga-rx', 'taiga'],
+    ]);
+    const orderedItemsFor = (state) => {
+      if (state.collection !== 'collection-7') return items;
+      const seven = items.filter((item) => item.matches('[data-tejesta-editorial-product]')
+        && item.dataset.tejestaFilterCollection === 'collection-7');
+      const familyKey = (item) => item.querySelector('[data-family-key]')?.dataset.familyKey;
+      const sun = seven.filter((item) => item.dataset.tejestaFilterType === 'sunglasses');
+      const sunRank = new Map(sun.map((item, index) => [familyKey(item), index]));
+      const optical = seven.filter((item) => item.dataset.tejestaFilterType === 'optical');
+      optical.sort((a, b) => {
+        const aRank = sunRank.get(sevenRxFamilies.get(familyKey(a))) ?? Infinity;
+        const bRank = sunRank.get(sevenRxFamilies.get(familyKey(b))) ?? Infinity;
+        return aRank - bRank || seven.indexOf(a) - seven.indexOf(b);
+      });
+      const other = seven.filter((item) => !sun.includes(item) && !optical.includes(item));
+      const orderedSeven = [...sun, ...optical, ...other];
+      const sevenSet = new Set(seven);
+      let next = 0;
+      return items.map((item) => sevenSet.has(item) ? orderedSeven[next++] : item);
+    };
+
     function applyFilters({ updateUrl = true } = {}) {
       const state = getState();
+      const orderedItems = orderedItemsFor(state);
+      const currentItems = Array.from(grid.querySelectorAll('[data-tejesta-filter-card]'));
+      if (orderedItems.some((item, index) => item !== currentItems[index])) {
+        orderedItems.forEach((item) => grid.appendChild(item));
+      }
       let visibleCount = 0;
 
       selects.forEach(updateFilterUi);
 
-      items.forEach((item) => {
+      orderedItems.forEach((item) => {
         const isVisible = !item.hasAttribute('data-tejesta-non-primary') && Object.entries(state).every(([key, value]) => {
           if (!value || value === 'all') return true;
           const data = normalize(item.dataset[`tejestaFilter${key.charAt(0).toUpperCase()}${key.slice(1)}`]);
@@ -139,7 +169,7 @@
         if (isVisible) visibleCount += 1;
       });
 
-      const visibleEditorialItems = items.filter(
+      const visibleEditorialItems = orderedItems.filter(
         (item) => !item.hidden && item.matches('[data-tejesta-editorial-product]'),
       );
 
