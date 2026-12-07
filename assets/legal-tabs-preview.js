@@ -7,8 +7,6 @@
       const tabs = [...this.querySelectorAll('[data-legal-tab]')];
       const panels = [...this.querySelectorAll('[data-legal-panel]')];
       if (!nav || tabs.length !== 3 || panels.length !== 3) return;
-      const desktop = window.matchMedia('(min-width: 990px)');
-      const syncOrientation = () => nav.setAttribute('aria-orientation', desktop.matches ? 'vertical' : 'horizontal');
       const activate = (index, focus = false) => {
         tabs.forEach((tab, i) => {
           tab.setAttribute('aria-selected', String(i === index));
@@ -48,8 +46,6 @@
         const next = {
           ArrowRight: following,
           ArrowLeft: previous,
-          ArrowDown: desktop.matches ? following : undefined,
-          ArrowUp: desktop.matches ? previous : undefined,
           Home: 0,
           End: tabs.length - 1,
         }[event.key];
@@ -57,6 +53,7 @@
         else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); select(index); }
       };
       nav.setAttribute('role', 'tablist');
+      nav.setAttribute('aria-orientation', 'horizontal');
       tabs.forEach((tab, index) => {
         tab.setAttribute('role', 'tab');
         tab.setAttribute('aria-controls', panels[index].id);
@@ -65,18 +62,15 @@
       });
       nav.addEventListener('click', click);
       nav.addEventListener('keydown', keydown);
-      desktop.addEventListener('change', syncOrientation);
       window.addEventListener('hashchange', sync);
       window.addEventListener('popstate', sync);
       this.cleanup = () => {
         nav.removeEventListener('click', click);
         nav.removeEventListener('keydown', keydown);
-        desktop.removeEventListener('change', syncOrientation);
         window.removeEventListener('hashchange', sync);
         window.removeEventListener('popstate', sync);
       };
       this.setAttribute('data-enhanced', '');
-      syncOrientation();
       sync();
     }
     disconnectedCallback() { if (this.cleanup) this.cleanup(); }
