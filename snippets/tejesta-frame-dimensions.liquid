@@ -1,0 +1,33 @@
+{%- liquid
+  case product.handle
+    when 'dixon-brg-ii', 'dixon-bone'
+      assign diagram = 'dixon'
+      assign diagram_width = 2160
+      assign diagram_height = 1655
+      assign diagram_alt = 'Dixon frame dimensions. Width 137.30 mm, height 35.50 mm, lens 44.50 mm, bridge 22 mm, temple 145 mm.'
+    when 'erte-brg', 'erte-honey-havana'
+      assign diagram = 'erte'
+      assign diagram_width = 2208
+      assign diagram_height = 1699
+      assign diagram_alt = 'Erté frame dimensions. Width 141 mm, height 40.50 mm, lens 47.50 mm, bridge 22 mm, temple 145 mm.'
+    when 'hopkins-piano', 'hopkins-burgundy'
+      assign diagram = 'hopkins'
+      assign diagram_width = 2126
+      assign diagram_height = 1713
+      assign diagram_alt = 'Hopkins frame dimensions. Width 143 mm, height 46.80 mm, lens 49.50 mm, bridge 20 mm, temple 145 mm.'
+    when 'ninety-burgundy', 'ninety-piano'
+      assign diagram = 'ninety'
+      assign diagram_width = 2046
+      assign diagram_height = 1725
+      assign diagram_alt = 'Ninety frame dimensions. Width 143 mm, height 38.90 mm, lens 47 mm, bridge 21.50 mm, temple 145 mm.'
+  endcase
+-%}
+{%- if diagram != blank -%}
+  {%- assign diagram_url = diagram | prepend: 'tejesta-frame-dimensions-' | append: '.png' | asset_url -%}
+  <figure class="tejesta-frame-dimensions" style="margin: 1.5rem 0 0;">
+    <a href="{{ diagram_url | escape }}" aria-label="{{ diagram_alt | prepend: 'View full-size diagram. ' | escape }}">
+      <img src="{{ diagram_url | escape }}" alt="{{ diagram_alt | escape }}" width="{{ diagram_width }}" height="{{ diagram_height }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;">
+    </a>
+    <figcaption>View full-size diagram</figcaption>
+  </figure>
+{%- endif -%}
