@@ -1,215 +1,50 @@
 {%- comment -%}
-  One artwork per verified frame family. Sun and RX use the same frame.
-  Exact catalog style keys and SKUs cover separate and legacy colorways.
+  Match the frame name at the start of the product title. Colorways and RX
+  suffixes share the same diagram. Rows list family; width; height; alt; optional asset alias.
 {%- endcomment -%}
+{%- capture frame_diagrams -%}
+  dixon;2160;1655;Dixon frame dimensions. Width 137.30 mm, height 35.50 mm, lens 44.50 mm, bridge 22 mm, temple 145 mm.|
+  araki;2143;1690;Araki frame dimensions. Width 136.50 mm, height 41.50 mm, lens 46 mm, bridge 21 mm, temple 145 mm.|
+  erte;2208;1699;Erté frame dimensions. Width 141 mm, height 40.50 mm, lens 47.50 mm, bridge 22 mm, temple 145 mm.|
+  hopkins;2126;1713;Hopkins frame dimensions. Width 143 mm, height 46.80 mm, lens 49.50 mm, bridge 20 mm, temple 145 mm.|
+  sixto;2112;1723;Sixto frame dimensions. Width 132.50 mm, height 45 mm, lens 48 mm, bridge 20 mm, temple 145 mm.|
+  taiga;2306;1733;Taiga frame dimensions. Width 149.50 mm, height 48.90 mm, lens 56 mm, bridge 18.50 mm, temple 150 mm.|
+  geronimo;2126;1712;Geronimo frame dimensions. Width 140 mm, height 46.10 mm, lens 48.50 mm, bridge 19.50 mm, temple 145 mm.|
+  crazy-horse;2187;1714;Crazy Horse frame dimensions. Width 133.50 mm, height 44.90 mm, lens 44.50 mm, bridge 21 mm, temple 145 mm.|
+  keeffe;2233;1713;Keeffe frame dimensions. Width 140.50 mm, height 45.90 mm, lens 47 mm, bridge 21 mm, temple 145 mm.|
+  chacon;2207;1778;Chacon frame dimensions. Width 140 mm, height 45.90 mm, lens 45.50 mm, bridge 23 mm, temple 145 mm.|
+  tuttle;2130;1750;Tuttle frame dimensions. Width 134.80 mm, height 40.60 mm, lens 45 mm, bridge 21 mm, temple 145 mm.|
+  curtis;2221;1773;Curtis frame dimensions. Width 145 mm, height 44.70 mm, lens 51 mm, bridge 23 mm, temple 148 mm.|
+  ninety;2046;1725;Ninety frame dimensions. Width 143 mm, height 38.90 mm, lens 47 mm, bridge 21.50 mm, temple 145 mm.|
+  ray;2139;1767;Ray frame dimensions. Width 140.50 mm, height 45.40 mm, lens 46 mm, bridge 20 mm, temple 145 mm.|
+  lennon;2101;1639;Lennon frame dimensions. Width 125.60 mm, height 41.20 mm, lens 43 mm, bridge 21 mm, temple 145 mm.|
+  osceola;2262;1683;Osceola frame dimensions. Width 147 mm, height 48.30 mm, lens 51.50 mm, bridge 19 mm, temple 148 mm.|
+  parker;2210;1699;Parker frame dimensions. Width 144 mm, height 41.80 mm, lens 50.50 mm, bridge 21.50 mm, temple 147 mm.|
+  nokoni;2272;1690;Nokoni frame dimensions. Width 146.50 mm, height 41.40 mm, lens 51.50 mm, bridge 18.50 mm, temple 148 mm.|
+  seminole;2189;1786;Seminole frame dimensions. Width 148.20 mm, height 46.80 mm, lens 52 mm, bridge 20.50 mm, temple 148 mm.|
+  annie-o;2089;1668;Annie-O frame dimensions. Width 139.30 mm, height 48.20 mm, lens 47.50 mm, bridge 23.5 mm, temple 145 mm.|
+  hopper;2252;1636;Hopper frame dimensions. Width 142.50 mm, height 40.90 mm, lens 53 mm, bridge 20 mm, temple 135 mm.|
+  comanche;2233;1664;Comanche frame dimensions. Width 146.50 mm, height 46.10 mm, lens 51.50 mm, bridge 18.50 mm, temple 148 mm.|
+  raoul;2111;1725;Raoul frame dimensions. Width 148.20 mm, height 46 mm, lens 59 mm, bridge 13 mm, temple 145 mm.;rauol
+{%- endcapture -%}
 {%- liquid
   assign diagram = blank
-  assign diagram_key = product.metafields.custom.style_key.value
-  case diagram_key
-    when 'dixon', 'dixon-rx'
-      assign diagram = 'dixon'
-    when 'araki', 'araki-rx'
-      assign diagram = 'araki'
-    when 'erte', 'erte-rx'
-      assign diagram = 'erte'
-    when 'hopkins', 'hopkins-rx'
-      assign diagram = 'hopkins'
-    when 'sixto', 'sixto-rx'
-      assign diagram = 'sixto'
-    when 'taiga', 'taiga-rx'
-      assign diagram = 'taiga'
-    when 'geronimo', 'geronimo-rx'
-      assign diagram = 'geronimo'
-    when 'crazy-horse', 'crazy-horse-rx'
-      assign diagram = 'crazy-horse'
-    when 'keeffe', 'keeffe-rx'
-      assign diagram = 'keeffe'
-    when 'chacon', 'chacon-rx'
-      assign diagram = 'chacon'
-    when 'tuttle', 'tuttle-rx'
-      assign diagram = 'tuttle'
-    when 'curtis', 'curtis-rx'
-      assign diagram = 'curtis'
-    when 'ninety', 'ninety-rx'
-      assign diagram = 'ninety'
-    when 'ray', 'ray-rx'
-      assign diagram = 'ray'
-    when 'lennon', 'lennon-rx'
-      assign diagram = 'lennon'
-    when 'osceola', 'osceola-rx'
-      assign diagram = 'osceola'
-    when 'parker', 'parker-rx'
-      assign diagram = 'parker'
-    when 'nokoni', 'nokoni-rx'
-      assign diagram = 'nokoni'
-    when 'seminole', 'seminole-rx'
-      assign diagram = 'seminole'
-    when 'annie-o', 'annie-o-rx'
-      assign diagram = 'annie-o'
-    when 'hopper'
-      assign diagram = 'hopper'
-    when 'comanche', 'comanche-rx'
-      assign diagram = 'comanche'
-    when 'raoul', 'raoul-rx'
-      assign diagram = 'rauol'
-  endcase
-  if diagram == blank
-    assign diagram_sku = product.selected_or_first_available_variant.sku | strip | upcase
-    case diagram_sku
-      when 'TJDX-BNE04', 'TJDX-BNE04RX', 'TJDX-BR205', 'TJDX-BR205RX', 'TJDX-BRG05RX', 'TJDX-BUR18', 'TJDX-BUR18RX', 'TJDX-CAR23', 'TJDX-CAR23RX', 'TJDX-COL14', 'TJDX-COL14RX', 'TJDX-FAD02', 'TJDX-FAD02RX', 'TJDX-PN223', 'TJDX-PN223RX', 'TJDX-BRG05', 'TJDX-CHE14', 'TJDX-CHE14RX', 'TJDX-PER20', 'TJDX-PER20RX', 'TJDX-PN223VD', 'TJDX-PNO23', 'TJDX-PNO23RX', 'TJDX-SDL06', 'TJDX-SDL06RX'
-        assign diagram = 'dixon'
-      when 'TJAK-BRG05', 'TJAK-BRG05RX', 'TJAK-CHE14', 'TJAK-FOG08', 'TJAK-FOG08RX', 'TJAK-HAV31', 'TJAK-HAV31RX', 'TJAK-MIE15', 'TJAK-MIE15RX', 'TJAK-PER20', 'TJAK-PER20RX', 'TJAK-PNO23', 'TJAK-PNO23RX', 'TJAK-RSE02', 'TJAK-RSE02RX', 'TJAK-05', 'TJAK-06', 'TJAK-11', 'TJAK-BUR18', 'TJAK-CHE14RX', 'TJAK-ONX19', 'TJAK-PNO23VD'
-        assign diagram = 'araki'
-      when 'TJER-BRG05', 'TJER-BRG05RX', 'TJER-BUR18', 'TJER-BUR18RX', 'TJER-CRB34', 'TJER-CRB34RX', 'TJER-DES32', 'TJER-DES32RX', 'TJER-HHV02', 'TJER-HHV02RX', 'TJER-PNO23', 'TJER-PNO23RX'
-        assign diagram = 'erte'
-      when 'TJHK-BRG05RX', 'TJHK-BUR18', 'TJHK-BUR18RX', 'TJHK-CRB34', 'TJHK-CRB34RX', 'TJHK-DES32', 'TJHK-DES32RX', 'TJHK-HHV02', 'TJHK-HHV02RX', 'TJHK-PNO23', 'TJHK-PNO23RX', 'TJHKBRG05'
-        assign diagram = 'hopkins'
-      when 'TJSX-ANT06', 'TJSX-ANT06RX', 'TJSX-ORO03', 'TJSX-ORO03RX', 'TJSX-RSE18', 'TJSX-RSE18RX', 'TJSX-SIL08', 'TJSX-SIL08RX'
-        assign diagram = 'sixto'
-      when 'TJTA-BRG05', 'TJTA-BRG05RX', 'TJTA-CRB34', 'TJTA-CRB34RX', 'TJTA-DEN33', 'TJTA-DEN33RX', 'TJTA-DES32', 'TJTA-DES32RX', 'TJTA-HHV02', 'TJTA-HHV02RX', 'TJTA-PNO23', 'TJTA-PNO23RX'
-        assign diagram = 'taiga'
-      when 'TJGR-BRG05', 'TJGR-BRG05RX', 'TJGR-CHE14', 'TJGR-CHE14RX', 'TJGR-FOG08', 'TJGR-FOG08RX', 'TJGR-MID09', 'TJGR-MIE15', 'TJGR-MIE15RX', 'TJGR-PNO23', 'TJGR-PNO23RX', 'TJGR-TAN04', 'TJGR-TAN04RX', 'TJGR-01', 'TJGR-04', 'TJGR-12', 'TJGR-HAV13', 'TJGR-ONX19'
-        assign diagram = 'geronimo'
-      when 'TJCH-BRG05', 'TJCH-BUR18', 'TJCH-CHE14', 'TJCH-FOG08', 'TJCH-MID09', 'TJCH-TAN04', 'TJCH-01', 'TJCH-02', 'TJCH-BRG05RX', 'TJCH-BUR18RX', 'TJCH-CHE14RX', 'TJCH-FOG08RX', 'TJCH-MID09RX', 'TJCH-ONX19', 'TJCH-SAG22', 'TJCH-TAN04RX', 'TJCH-TKO07'
-        assign diagram = 'crazy-horse'
-      when 'TJKF-BRG05', 'TJKF-BRG05RX', 'TJKF-CHE14', 'TJKF-CHE14RX', 'TJKF-MAR05', 'TJKF-MAR05RX', 'TJKF-PNO23', 'TJKF-PNO23RX', 'TJKF-TAN04', 'TJKF-TAN04RX', 'TJKF-TAU29', 'TJKF-TAU29RX'
-        assign diagram = 'keeffe'
-      when 'TJCC-BRG05', 'TJCC-BRG05RX', 'TJCC-BUR18', 'TJCC-BUR18RX', 'TJCC-CHE14', 'TJCC-CHE14RX', 'TJCC-PNO23', 'TJCC-PNO23RX', 'TJCC-RSE02', 'TJCC-RSE02RX', 'TJCC-TAN04', 'TJCC-TAN04RX'
-        assign diagram = 'chacon'
-      when 'TJTU-BRG05', 'TJTU-BRG05RX', 'TJTU-BUR18', 'TJTU-BUR18RX', 'TJTU-CHE14', 'TJTU-CHE14RX', 'TJTU-MAR05', 'TJTU-MAR05RX', 'TJTU-NUD28', 'TJTU-NUD28RX', 'TJTU-PNO23', 'TJTU-PNO23RX', 'TJTU-PNO23VD'
-        assign diagram = 'tuttle'
-      when 'TJCU-BRG05', 'TJCU-BRG05RX', 'TJCU-BUR18', 'TJCU-BUR18RX', 'TJCU-CHE14', 'TJCU-CHE14RX', 'TJCU-NUD28', 'TJCU-NUD28RX', 'TJCU-PN023', 'TJCU-PN023RX', 'TJCU-TAN04', 'TJCU-TAN04RX'
-        assign diagram = 'curtis'
-      when 'TJNN-BRG05', 'TJNN-BRG05RX', 'TJNN-BUR18', 'TJNN-BUR18RX', 'TJNN-CRB34', 'TJNN-CRB34RX', 'TJNN-DES32', 'TJNN-DES32RX', 'TJNN-HHV02', 'TJNN-HHV02RX', 'TJNN-PNO23', 'TJNN-PNO23RX'
-        assign diagram = 'ninety'
-      when 'TJRY-BRG05', 'TJRY-BRG05RX', 'TJRY-CHE14', 'TJRY-CHE14RX', 'TJRY-MIE15', 'TJRY-MIE15RX', 'TJRY-PER20', 'TJRY-PER20RX', 'TJRY-PNO23', 'TJRY-PNO23RX', 'TJRY-RSE02', 'TJRY-RSE02RX', 'TJRY-01', 'TJRY-06', 'TJRY-22', 'TJRY-BUR18', 'TJRY-ONX11', 'TJRY-TAN04'
-        assign diagram = 'ray'
-      when 'TJLN-ANT06', 'TJLN-ANT06RX', 'TJLN-ORO03', 'TJLN-ORO03RX', 'TJLN-RSE18', 'TJLN-RSE18RX', 'TJLN-SIL08', 'TJLN-SIL08RX'
-        assign diagram = 'lennon'
-      when 'TJOC-BRG05', 'TJOC-BRG05RX', 'TJOC-CHE14', 'TJOC-CHE14RX', 'TJOC-MAR05', 'TJOC-MAR05RX', 'TJOC-PNO23', 'TJOC-PNO23RX', 'TJOC-TAN04', 'TJOC-TAN04RX', 'TJOC-TAU29', 'TJOC-TAU29RX'
-        assign diagram = 'osceola'
-      when 'TJPK-BNE04', 'TJPK-BNE04RX', 'TJPK-BRG05', 'TJPK-BRG05RX', 'TJPK-FLO23-BS', 'TJPK-FOG08', 'TJPK-FOG08RX', 'TJPK-GRS25-BS', 'TJPK-PER20', 'TJPK-PER20RX', 'TJPK-PNO23', 'TJPK-PNO23RX', 'TJPK-SDL06', 'TJPK-SDL06RX'
-        assign diagram = 'parker'
-      when 'TJNK-BRG05', 'TJNK-BRG05RX', 'TJNK-FAD02', 'TJNK-FAD02RX', 'TJNK-HAV31', 'TJNK-HAV31RX', 'TJNK-PNO23', 'TJNK-PNO23RX'
-        assign diagram = 'nokoni'
-      when 'TJSM-BRG05', 'TJSM-BRG05RX', 'TJSM-CHE14', 'TJSM-CHE14RX', 'TJSM-FOG08', 'TJSM-FOG08RX', 'TJSM-MAR05', 'TJSM-MAR05RX', 'TJSM-PNO23', 'TJSM-PNO23RX', 'TJSM-TAN04', 'TJSM-TAN04RX'
-        assign diagram = 'seminole'
-      when 'TJAO-CUR17', 'TJAO-CUR1RX', 'TJAO-ORO03', 'TJAO-ORO03RX', 'TJAO-RSE18', 'TJAO-RSE18RX', 'TJAO-SIL08', 'TJAO-SIL08RX'
-        assign diagram = 'annie-o'
-      when 'TJHP-BRG05', 'TJHP-HAV31', 'TJHP-PER20', 'TJHP-PNO23'
-        assign diagram = 'hopper'
-      when 'TJCM-BRG05', 'TJCM-BR205', 'TJCM-BUR18', 'TJCM-CHE14', 'TJCM-FOG08', 'TJCM-HON30', 'TJCM-MID09', 'TJCM-PNO23', 'TJCM-PN223', 'TJCM-TAN04', 'TJCM-TAU29', 'TJCM-BRG05RX', 'TJCM-BR205RX', 'TJCM-BUR18RX', 'TJCM-CHE14RX', 'TJCM-FOG08RX', 'TJCM-HON30RX', 'TJCM-MID09RX', 'TJCM-PNO23RX', 'TJCM-PN223RX', 'TJCM-TAN04RX', 'TJCM-TAU29RX'
-        assign diagram = 'comanche'
-      when 'TJRL-MGM14', 'TJRL-ORO03', 'TJRL-RSE18', 'TJRL-SIL08', 'TJRL-MGM14RX', 'TJRL-ORO03RX', 'TJRL-RSE18RX', 'TJRL-SIL08RX'
-        assign diagram = 'rauol'
-    endcase
-  endif
-  if diagram == blank
-    case product.handle
-      when 'dixon-brg-ii', 'dixon-bone'
-        assign diagram = 'dixon'
-      when 'erte-brg', 'erte-honey-havana'
-        assign diagram = 'erte'
-      when 'hopkins-piano', 'hopkins-burgundy'
-        assign diagram = 'hopkins'
-      when 'ninety-burgundy', 'ninety-piano'
-        assign diagram = 'ninety'
-    endcase
-  endif
-  case diagram
-    when 'dixon'
-      assign diagram_width = 2160
-      assign diagram_height = 1655
-      assign diagram_alt = 'Dixon frame dimensions. Width 137.30 mm, height 35.50 mm, lens 44.50 mm, bridge 22 mm, temple 145 mm.'
-    when 'araki'
-      assign diagram_width = 2143
-      assign diagram_height = 1690
-      assign diagram_alt = 'Araki frame dimensions. Width 136.50 mm, height 41.50 mm, lens 46 mm, bridge 21 mm, temple 145 mm.'
-    when 'erte'
-      assign diagram_width = 2208
-      assign diagram_height = 1699
-      assign diagram_alt = 'Erté frame dimensions. Width 141 mm, height 40.50 mm, lens 47.50 mm, bridge 22 mm, temple 145 mm.'
-    when 'hopkins'
-      assign diagram_width = 2126
-      assign diagram_height = 1713
-      assign diagram_alt = 'Hopkins frame dimensions. Width 143 mm, height 46.80 mm, lens 49.50 mm, bridge 20 mm, temple 145 mm.'
-    when 'sixto'
-      assign diagram_width = 2112
-      assign diagram_height = 1723
-      assign diagram_alt = 'Sixto frame dimensions. Width 132.50 mm, height 45 mm, lens 48 mm, bridge 20 mm, temple 145 mm.'
-    when 'taiga'
-      assign diagram_width = 2306
-      assign diagram_height = 1733
-      assign diagram_alt = 'Taiga frame dimensions. Width 149.50 mm, height 48.90 mm, lens 56 mm, bridge 18.50 mm, temple 150 mm.'
-    when 'geronimo'
-      assign diagram_width = 2126
-      assign diagram_height = 1712
-      assign diagram_alt = 'Geronimo frame dimensions. Width 140 mm, height 46.10 mm, lens 48.50 mm, bridge 19.50 mm, temple 145 mm.'
-    when 'crazy-horse'
-      assign diagram_width = 2187
-      assign diagram_height = 1714
-      assign diagram_alt = 'Crazy Horse frame dimensions. Width 133.50 mm, height 44.90 mm, lens 44.50 mm, bridge 21 mm, temple 145 mm.'
-    when 'keeffe'
-      assign diagram_width = 2233
-      assign diagram_height = 1713
-      assign diagram_alt = 'Keeffe frame dimensions. Width 140.50 mm, height 45.90 mm, lens 47 mm, bridge 21 mm, temple 145 mm.'
-    when 'chacon'
-      assign diagram_width = 2207
-      assign diagram_height = 1778
-      assign diagram_alt = 'Chacon frame dimensions. Width 140 mm, height 45.90 mm, lens 45.50 mm, bridge 23 mm, temple 145 mm.'
-    when 'tuttle'
-      assign diagram_width = 2130
-      assign diagram_height = 1750
-      assign diagram_alt = 'Tuttle frame dimensions. Width 134.80 mm, height 40.60 mm, lens 45 mm, bridge 21 mm, temple 145 mm.'
-    when 'curtis'
-      assign diagram_width = 2221
-      assign diagram_height = 1773
-      assign diagram_alt = 'Curtis frame dimensions. Width 145 mm, height 44.70 mm, lens 51 mm, bridge 23 mm, temple 148 mm.'
-    when 'ninety'
-      assign diagram_width = 2046
-      assign diagram_height = 1725
-      assign diagram_alt = 'Ninety frame dimensions. Width 143 mm, height 38.90 mm, lens 47 mm, bridge 21.50 mm, temple 145 mm.'
-    when 'ray'
-      assign diagram_width = 2139
-      assign diagram_height = 1767
-      assign diagram_alt = 'Ray frame dimensions. Width 140.50 mm, height 45.40 mm, lens 46 mm, bridge 20 mm, temple 145 mm.'
-    when 'lennon'
-      assign diagram_width = 2101
-      assign diagram_height = 1639
-      assign diagram_alt = 'Lennon frame dimensions. Width 125.60 mm, height 41.20 mm, lens 43 mm, bridge 21 mm, temple 145 mm.'
-    when 'osceola'
-      assign diagram_width = 2262
-      assign diagram_height = 1683
-      assign diagram_alt = 'Osceola frame dimensions. Width 147 mm, height 48.30 mm, lens 51.50 mm, bridge 19 mm, temple 148 mm.'
-    when 'parker'
-      assign diagram_width = 2210
-      assign diagram_height = 1699
-      assign diagram_alt = 'Parker frame dimensions. Width 144 mm, height 41.80 mm, lens 50.50 mm, bridge 21.50 mm, temple 147 mm.'
-    when 'nokoni'
-      assign diagram_width = 2272
-      assign diagram_height = 1690
-      assign diagram_alt = 'Nokoni frame dimensions. Width 146.50 mm, height 41.40 mm, lens 51.50 mm, bridge 18.50 mm, temple 148 mm.'
-    when 'seminole'
-      assign diagram_width = 2189
-      assign diagram_height = 1786
-      assign diagram_alt = 'Seminole frame dimensions. Width 148.20 mm, height 46.80 mm, lens 52 mm, bridge 20.50 mm, temple 148 mm.'
-    when 'annie-o'
-      assign diagram_width = 2089
-      assign diagram_height = 1668
-      assign diagram_alt = 'Annie-O frame dimensions. Width 139.30 mm, height 48.20 mm, lens 47.50 mm, bridge 23.5 mm, temple 145 mm.'
-    when 'hopper'
-      assign diagram_width = 2252
-      assign diagram_height = 1636
-      assign diagram_alt = 'Hopper frame dimensions. Width 142.50 mm, height 40.90 mm, lens 53 mm, bridge 20 mm, temple 135 mm.'
-    when 'comanche'
-      assign diagram_width = 2233
-      assign diagram_height = 1664
-      assign diagram_alt = 'Comanche frame dimensions. Width 146.50 mm, height 46.10 mm, lens 51.50 mm, bridge 18.50 mm, temple 148 mm.'
-    when 'rauol'
-      assign diagram_width = 2111
-      assign diagram_height = 1725
-      assign diagram_alt = 'Raoul frame dimensions. Width 148.20 mm, height 46 mm, lens 59 mm, bridge 13 mm, temple 145 mm.'
-  endcase
+  assign title_key = product.title | downcase | replace: 'é', 'e' | handleize | append: '-'
+  assign diagram_rows = frame_diagrams | split: '|'
+  for entry in diagram_rows
+    assign row = entry | strip | split: ';'
+    assign family = row[0]
+    assign family_prefix = family | append: '-'
+    assign prefix_length = family_prefix | size
+    assign title_start = title_key | slice: 0, prefix_length
+    if title_start == family_prefix
+      assign diagram = row[4] | default: family
+      assign diagram_width = row[1]
+      assign diagram_height = row[2]
+      assign diagram_alt = row[3]
+      break
+    endif
+  endfor
 -%}
 {%- if diagram != blank -%}
   {%- assign diagram_url = diagram | prepend: 'tejesta-frame-dimensions-' | append: '.png' | asset_url -%}
