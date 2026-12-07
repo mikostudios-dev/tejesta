@@ -1878,3 +1878,47 @@ a.product__text {
     border: none;
   }
 }
+
+/* TEJESTA PDP: show one complete slide at rest on phones. */
+@media screen and (max-width: 749px) {
+  .product--tejesta-pdp .product__media-wrapper slider-component[id^='GalleryViewer-'] {
+    margin-inline: 0;
+    max-width: 100%;
+  }
+
+  .product--tejesta-pdp .product__media-list.slider--mobile.grid--peek {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    flex-wrap: nowrap;
+    column-gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .product--tejesta-pdp .product__media-list.slider--mobile.grid--peek::after {
+    content: none;
+  }
+
+  .product--tejesta-pdp .product__media-list.slider--mobile.grid--peek > .product__media-item {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Never hide slides behind page-scroll reveal while the customer swipes. */
+  .product--tejesta-pdp .product__media-list.slider--mobile > .product__media-item.scroll-trigger.animate--fade-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
