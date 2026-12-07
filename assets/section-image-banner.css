@@ -655,7 +655,7 @@
   }
 
   .banner--homepage-image-banner .banner__heading-logo--vaquero {
-    width: min(25rem, 80vw);
+    width: min(25rem, 80vw); filter: brightness(0);
   }
 
   .banner--homepage-image-banner.banner--mobile-bottom .button--tejesta-frame-light {
