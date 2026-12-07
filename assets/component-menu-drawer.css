@@ -435,3 +435,11 @@ header-drawer .menu-drawer--jon .menu-drawer__navigation {
   font-size: 1.8rem;
   padding: 1rem 0;
 }
+
+/* Hide only the mobile drawer country selector, including its empty wrapper. */
+@media screen and (max-width: 749px) {
+  #menu-drawer localization-form:has(> #HeaderCountryMobileForm),
+  #menu-drawer .menu-drawer__localization:has(#HeaderCountryMobileForm):not(:has(#HeaderLanguageMobileForm)) {
+    display: none;
+  }
+}
