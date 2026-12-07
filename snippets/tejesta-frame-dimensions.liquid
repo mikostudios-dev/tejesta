@@ -28,6 +28,5 @@
     <a href="{{ diagram_url | escape }}" aria-label="{{ diagram_alt | prepend: 'View full-size diagram. ' | escape }}">
       <img src="{{ diagram_url | escape }}" alt="{{ diagram_alt | escape }}" width="{{ diagram_width }}" height="{{ diagram_height }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;">
     </a>
-    <figcaption>View full-size diagram</figcaption>
   </figure>
 {%- endif -%}
