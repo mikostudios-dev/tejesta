@@ -13,8 +13,8 @@
   #TejestaSplitSignup-{{ section.id }} form { width:100%; max-width:42rem; }
   #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__field { display:flex; align-items:center; border-bottom:1px solid currentColor; gap:1rem; }
   #TejestaSplitSignup-{{ section.id }} input { min-width:0; width:100%; padding:1.4rem 0; border:0; background:transparent; color:inherit; font:inherit; font-size:1.4rem; border-radius:0; }
-  #TejestaSplitSignup-{{ section.id }} button { flex-shrink:0; min-width:44px; min-height:44px; border:0; background:transparent; color:inherit; font:inherit; font-size:2.4rem; cursor:pointer; }
-  #TejestaSplitSignup-{{ section.id }} input:focus-visible, #TejestaSplitSignup-{{ section.id }} button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  #TejestaSplitSignup-{{ section.id }} button { flex-shrink:0; min-width:44px; min-height:44px; border:0; background:var(--tejesta-signup-submit-bg, transparent); color:var(--tejesta-signup-submit-color, inherit); font:inherit; font-size:2.4rem; cursor:pointer; }
+  #TejestaSplitSignup-{{ section.id }} input:focus-visible, #TejestaSplitSignup-{{ section.id }} button:focus-visible { outline:2px solid var(--tejesta-signup-submit-outline, currentColor); outline-offset:3px; }
   #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__message { font-size:1.5rem; margin:1.6rem 0 0; }
   @media(max-width:749px) {
     #TejestaSplitSignup-{{ section.id }} .tejesta-split-signup__grid { grid-template-columns:1fr; }
