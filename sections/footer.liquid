@@ -55,64 +55,7 @@
       </nav>
 
       <div class="tejesta-footer__newsletter">
-        <h2 class="tejesta-footer__heading">{% if request.page_type == 'index' %}Subscribe{% else %}Stay Connected{% endif %}</h2>
-        {%- form 'customer', id: 'ContactFooter', class: 'tejesta-footer__form' -%}
-          <input type="hidden" name="contact[tags]" value="newsletter">
-          <div class="tejesta-footer__field" style="background: transparent;">
-            <label class="visually-hidden" for="NewsletterForm--{{ section.id }}">
-              {{ 'newsletter.label' | t }}
-            </label>
-            <input
-              id="NewsletterForm--{{ section.id }}"
-              type="email"
-              name="contact[email]"
-              class="tejesta-footer__input"
-              value="{{ form.email }}"
-              aria-required="true"
-              autocorrect="off"
-              autocapitalize="off"
-              autocomplete="email"
-              {% if form.errors %}
-                autofocus
-                aria-invalid="true"
-                aria-describedby="ContactFooter-error"
-              {% endif %}
-              placeholder="Email"
-              required
-            >
-            <button type="submit" class="tejesta-footer__submit" name="commit">
-              Submit
-            </button>
-          </div>
-          {%- if form.errors -%}
-            <small class="tejesta-footer__message form__message" id="ContactFooter-error">
-              {{- form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email -}}
-            </small>
-          {%- endif -%}
-          {% if form.posted_successfully? and form.errors == blank %}
-            <script>
-              (() => {
-                const form = document.currentScript.closest('form');
-                if (location.hash !== '#' + form.id) return;
-                const input = form.elements.namedItem('contact[email]');
-                input.type = 'text';
-                input.removeAttribute('name');
-                input.removeAttribute('required');
-                input.removeAttribute('aria-required');
-                input.autocomplete = 'off';
-                input.value = 'Thank you!';
-                input.readOnly = true;
-                input.setAttribute('aria-label', 'Subscription confirmation');
-                form.querySelector('button[type="submit"]').disabled = true;
-                form.addEventListener('submit', event => event.preventDefault());
-                input.focus({ preventScroll: true });
-              })();
-            </script>
-            <noscript><p role="status">Thank you!</p></noscript>
-          {% endif %}
-        {%- endform -%}
-
+        <img src="{{ 'tejesta-menu-emblem.svg' | asset_url }}" width="618" height="618" alt="TEJESTA" loading="lazy" style="display: block; width: 240px; max-width: 100%; height: auto; opacity: 1;">
       </div>
     </div>
   </div>
