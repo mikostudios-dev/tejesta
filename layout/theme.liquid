@@ -395,5 +395,15 @@
       </style>
     {% endif %}
 
+    {% if template.name == 'index' %}
+      <style>
+        /* Pointer focus only: retain keyboard focus and the decorative CTA frame. */
+        #MainContent .button--tejesta-frame:focus:not(:focus-visible):not(.focused) {
+          outline: none;
+          box-shadow: none;
+        }
+      </style>
+    {% endif %}
+
   </body>
 </html>
