@@ -62,7 +62,11 @@ legal-tabs-preview { display: block; }
 .legal-tabs-preview [data-legal-panel][hidden] { display: none; }
 .legal-tabs-preview [data-legal-panel] { scroll-margin-top: calc(var(--header-height, 7.6rem) + 2rem); overflow-wrap: anywhere; }
 .legal-tabs-preview [data-legal-panel] + [data-legal-panel] { margin-top: 5rem; }
-.legal-tabs-preview[data-enhanced] [data-legal-panel] { margin-top: 0; }
+.legal-tabs-preview[data-enhanced] [data-legal-panel] {
+  margin-top: 0;
+  /* Leave room above a linked panel for the page title and tabs. */
+  scroll-margin-top: calc(var(--header-height, 7.6rem) + 20rem);
+}
 .legal-tabs-preview .tejesta-policy__content .legal-tabs-preview__heading { margin-top: 0; }
 .legal-tabs-preview .tejesta-policy__updated { margin-bottom: 2.4rem; }
 
