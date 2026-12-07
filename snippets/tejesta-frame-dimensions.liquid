@@ -50,6 +50,8 @@
       assign diagram = 'hopper'
     when 'comanche', 'comanche-rx'
       assign diagram = 'comanche'
+    when 'raoul', 'raoul-rx'
+      assign diagram = 'rauol'
   endcase
   if diagram == blank
     assign diagram_sku = product.selected_or_first_available_variant.sku | strip | upcase
@@ -98,6 +100,8 @@
         assign diagram = 'hopper'
       when 'TJCM-BRG05', 'TJCM-BR205', 'TJCM-BUR18', 'TJCM-CHE14', 'TJCM-FOG08', 'TJCM-HON30', 'TJCM-MID09', 'TJCM-PNO23', 'TJCM-PN223', 'TJCM-TAN04', 'TJCM-TAU29', 'TJCM-BRG05RX', 'TJCM-BR205RX', 'TJCM-BUR18RX', 'TJCM-CHE14RX', 'TJCM-FOG08RX', 'TJCM-HON30RX', 'TJCM-MID09RX', 'TJCM-PNO23RX', 'TJCM-PN223RX', 'TJCM-TAN04RX', 'TJCM-TAU29RX'
         assign diagram = 'comanche'
+      when 'TJRL-MGM14', 'TJRL-ORO03', 'TJRL-RSE18', 'TJRL-SIL08', 'TJRL-MGM14RX', 'TJRL-ORO03RX', 'TJRL-RSE18RX', 'TJRL-SIL08RX'
+        assign diagram = 'rauol'
     endcase
   endif
   if diagram == blank
@@ -201,6 +205,10 @@
       assign diagram_width = 2233
       assign diagram_height = 1664
       assign diagram_alt = 'Comanche frame dimensions. Width 146.50 mm, height 46.10 mm, lens 51.50 mm, bridge 18.50 mm, temple 148 mm.'
+    when 'rauol'
+      assign diagram_width = 2111
+      assign diagram_height = 1725
+      assign diagram_alt = 'Raoul frame dimensions. Width 148.20 mm, height 46 mm, lens 59 mm, bridge 13 mm, temple 145 mm.'
   endcase
 -%}
 {%- if diagram != blank -%}
