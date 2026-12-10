@@ -102,12 +102,13 @@
     assign variant_media_item = blank
     assign has_variant_media = false
     assign has_product_media = false
-    assign detail_eye = current_variant.metafields.custom.eye.value
-    assign detail_bridge = current_variant.metafields.custom.bridge.value
-    assign detail_temple = current_variant.metafields.custom.temple.value
-    assign detail_frame_color = current_variant.metafields.custom.frame_color.value
-    assign detail_lens_color = current_variant.metafields.custom.lens_color.value
-    assign has_variant_details = false
+    assign detail_eye = product.metafields.custom.eye.value
+    assign detail_bridge = product.metafields.custom.bridge.value
+    assign detail_temple = product.metafields.custom.temple.value
+    assign detail_frame_color = product.metafields.custom.frame_color.value
+    assign detail_lens_color = product.metafields.custom.lens_color.value
+    assign detail_hardware_color = product.metafields.custom.hardware_color.value
+    assign has_product_details = false
     assign description_intro = product.description
     assign legacy_description_details = blank
     assign details_blocks = section.blocks | where: 'type', 'tejesta_variant_details'
@@ -124,13 +125,41 @@
     if product.media.size > 0
       assign has_product_media = true
     endif
-    if detail_eye != blank or detail_bridge != blank or detail_temple != blank or detail_frame_color != blank or detail_lens_color != blank
-      assign has_variant_details = true
+    if details_blocks.size > 0 and product.description contains '<table' and product.description contains '</table>'
+      assign before_table = product.description | split: '<table' | first
+      assign from_table = product.description | remove_first: before_table
+      assign table_body = from_table | split: '</table>' | first
+      if table_body contains 'Eye:' and table_body contains 'Bridge:'
+        assign legacy_description_details = table_body | append: '</table>'
+        assign description_intro = product.description | remove_first: legacy_description_details
+        assign specs = table_body | split: '</tr>' | first
+        assign specs = specs | replace: '<br>', '||' | replace: '<br/>', '||' | replace: '<br />', '||' | replace: '</p>', '||' | replace: '</td>', '||' | replace: '</th>', '||' | strip_html | split: '||'
+        for spec in specs
+          assign pair = spec | split: ':'
+          assign label = pair | first | strip | downcase
+          assign raw_label = pair | first | append: ':'
+          assign value = spec | remove_first: raw_label | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | replace: '&#160;', ' ' | strip
+          if pair.size > 1 and value != blank
+            case label
+              when 'eye'
+                assign detail_eye = detail_eye | default: value
+              when 'bridge'
+                assign detail_bridge = detail_bridge | default: value
+              when 'temple'
+                assign detail_temple = detail_temple | default: value
+              when 'frame color'
+                assign detail_frame_color = detail_frame_color | default: value
+              when 'lens color'
+                assign detail_lens_color = detail_lens_color | default: value
+              when 'hardware', 'hardware color'
+                assign detail_hardware_color = detail_hardware_color | default: value
+            endcase
+          endif
+        endfor
+      endif
     endif
-    if has_variant_details == false and details_blocks.size > 0 and product.description contains '<table' and product.description contains 'Eye:' and product.description contains 'Bridge:'
-      assign description_parts = product.description | split: '<table'
-      assign description_intro = description_parts | first
-      assign legacy_description_details = product.description | remove_first: description_intro
+    if detail_eye != blank or detail_bridge != blank or detail_temple != blank or detail_frame_color != blank or detail_lens_color != blank or detail_hardware_color != blank
+      assign has_product_details = true
     endif
   -%}
   <div class="page-width">
@@ -322,7 +351,7 @@
               {%- when 'tejesta_variant_details' -%}
                 <div
                   id="TejestaVariantDetails-{{ section.id }}"
-                  class="product__accordion accordion quick-add-hidden{% if has_variant_details == false and legacy_description_details == blank %} hidden{% endif %}"
+                  class="product__accordion accordion quick-add-hidden{% unless has_product_details %} hidden{% endunless %}"
                   {{ block.shopify_attributes }}
                 >
                   <details id="Details-{{ block.id }}-{{ section.id }}" name="ProductAccordion-{{ section.id }}" ontoggle="this.querySelector('summary').setAttribute('aria-expanded', this.open)">
@@ -334,39 +363,30 @@
                       </div>
                     </summary>
                     <div
-                      class="accordion__content tejesta-product-details{% if has_variant_details == false %} rte tejesta-product-details--legacy{% endif %}"
+                      class="accordion__content tejesta-product-details rte tejesta-product-details--legacy"
                       id="ProductAccordion-{{ block.id }}-{{ section.id }}"
                     >
-                      {%- if detail_eye != blank or detail_bridge != blank or detail_temple != blank -%}
-                        <dl class="tejesta-product-details__measurements">
-                          {%- if detail_eye != blank -%}
-                            <dt>Eye:</dt>
-                            <dd>{{ detail_eye | escape }}</dd>
-                          {%- endif -%}
-                          {%- if detail_bridge != blank -%}
-                            <dt>Bridge:</dt>
-                            <dd>{{ detail_bridge | escape }}</dd>
-                          {%- endif -%}
-                          {%- if detail_temple != blank -%}
-                            <dt>Temple:</dt>
-                            <dd>{{ detail_temple | escape }}</dd>
-                          {%- endif -%}
-                        </dl>
-                      {%- endif -%}
-                      {%- if detail_frame_color != blank or detail_lens_color != blank -%}
-                        <dl class="tejesta-product-details__colors">
-                          {%- if detail_frame_color != blank -%}
-                            <dt>Frame Color:</dt>
-                            <dd>{{ detail_frame_color | escape }}</dd>
-                          {%- endif -%}
-                          {%- if detail_lens_color != blank -%}
-                            <dt>Lens Color:</dt>
-                            <dd>{{ detail_lens_color | escape }}</dd>
-                          {%- endif -%}
-                        </dl>
-                      {%- endif -%}
-                      {%- if has_variant_details == false and legacy_description_details != blank -%}
-                        {{ legacy_description_details }}
+                      {%- if has_product_details -%}
+                        <table width="100%">
+                          <tbody>
+                            <tr>
+                              <td style="width: 25%;">
+                                <p>
+                                  {%- if detail_eye != blank -%}<strong>Eye:</strong> {{ detail_eye | escape }}{%- endif -%}
+                                  {%- if detail_bridge != blank -%}{% if detail_eye != blank %}<br>{% endif %}<strong>Bridge:</strong> {{ detail_bridge | escape }}{%- endif -%}
+                                  {%- if detail_temple != blank -%}{% if detail_eye != blank or detail_bridge != blank %}<br>{% endif %}<strong>Temple:</strong> {{ detail_temple | escape }}{%- endif -%}
+                                </p>
+                              </td>
+                              <td style="width: 75%;">
+                                <p>
+                                  {%- if detail_frame_color != blank -%}<strong>Frame Color:</strong> {{ detail_frame_color | escape }}{%- endif -%}
+                                  {%- if detail_lens_color != blank -%}{% if detail_frame_color != blank %}<br>{% endif %}<strong>Lens Color:</strong> {{ detail_lens_color | escape }}{%- endif -%}
+                                  {%- if detail_hardware_color != blank -%}{% if detail_frame_color != blank or detail_lens_color != blank %}<br>{% endif %}<strong>Hardware:</strong> {{ detail_hardware_color | escape }}{%- endif -%}
+                                </p>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       {%- endif -%}
                       {%- render 'tejesta-frame-dimensions', product: product -%}
                     </div>
