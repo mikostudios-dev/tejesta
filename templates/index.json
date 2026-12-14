@@ -181,8 +181,8 @@
         "color_scheme": "scheme-1",
         "eyebrow": "COLLECTION",
         "logo_alt": "SEVEN",
-        "text": "<p>Our newest work, and our most considered. New silhouettes, new colorways,<br>the same intention moving through it all like wind across the desert.</p>",
-        "button_label": "Shop Now",
+        "text": "<p>Our newest work, and our most considered. New silhouettes, new colorways,<br/>the same intention moving through it all like wind across the desert.</p>",
+        "button_label": "See For Yourself",
         "button_link": "/collections/all?collection=collection-7"
       }
     },
@@ -390,7 +390,7 @@
       "settings": {
         "heading": "Sun",
         "text": "<p>Frames shaped for light, considered in every detail.</p>",
-        "button_label": "Shop Sunglasses",
+        "button_label": "See For Yourself",
         "button_link": "/collections/all?type=sunglasses",
         "image_position": "left",
         "image": "shopify://shop_images/OPTICAL-01.webp",
@@ -411,7 +411,7 @@
       "settings": {
         "heading": "Optical",
         "text": "<p>Made with the same intention, now in service of clarity.</p>",
-        "button_label": "Shop Optical",
+        "button_label": "See For Yourself",
         "button_link": "/collections/all?type=optical",
         "image_position": "right",
         "image": "shopify://shop_images/OPTICAL-02.webp",
