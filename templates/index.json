@@ -393,7 +393,7 @@
         "button_label": "Shop Sunglasses",
         "button_link": "/collections/all?type=sunglasses",
         "image_position": "left",
-        "image": "shopify://shop_images/TEJESTA_VAQUERO_BANNER_HOME_PAGE.webp",
+        "image": "shopify://shop_images/OPTICAL-01.webp",
         "color_scheme": "scheme-1"
       }
     },
@@ -414,7 +414,7 @@
         "button_label": "Shop Optical",
         "button_link": "/collections/all?type=optical",
         "image_position": "right",
-        "image": "shopify://shop_images/OPTICAL_COLLECTION_PHOTO.webp",
+        "image": "shopify://shop_images/OPTICAL-02.webp",
         "color_scheme": "scheme-1"
       }
     },
