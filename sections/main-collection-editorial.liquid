@@ -58,16 +58,7 @@
         {%- assign visible_style_count = 0 -%}
         {%- for product in collection.products -%}
           {%- liquid
-            assign selected_variant = null
-            assign available_variant_count = 0
-            for variant in product.variants
-              if variant.inventory_management != 'shopify' or variant.inventory_quantity > 0
-                assign available_variant_count = available_variant_count | plus: 1
-                if selected_variant == null
-                  assign selected_variant = variant
-                endif
-              endif
-            endfor
+            assign selected_variant = product.first_available_variant | default: product.variants.first
 
             assign selected_image = selected_variant.featured_media.preview_image
             if selected_image == blank
