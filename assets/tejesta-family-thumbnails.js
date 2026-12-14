@@ -89,7 +89,6 @@
       const currentId = String(this.dataset.familyCurrentId || '');
       const family = products.filter((item) => {
         return String(item.key || '').trim().toLowerCase() === key
-          && (item.inStock || String(item.id) === currentId)
           && item.url;
       });
 
