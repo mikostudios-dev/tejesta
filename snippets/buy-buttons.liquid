@@ -113,6 +113,21 @@
             </span>
             {%- render 'loading-spinner' -%}
           </button>
+          {%- if tejesta_frame_button and request.page_type == 'product' -%}
+            {%- unless product.tags contains 'bis-hidden' -%}
+              {%- assign bis_variant = product.selected_or_first_available_variant -%}
+              <button
+                type="button"
+                id="BIS_trigger"
+                class="button button--full-width button--tejesta-frame button--primary"
+                {% if bis_variant != blank and bis_variant.available == false %}data-variant-id="{{ bis_variant.id }}"{% endif %}
+              ><span>Notify me when back in stock</span></button>
+              <style>
+                #BIS_trigger { display: none; }
+                body:has(iframe#BIS_frame) button[name="add"]:disabled + #BIS_trigger[data-variant-id] { display: flex; }
+              </style>
+            {%- endunless -%}
+          {%- endif -%}
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
           {%- endif -%}
