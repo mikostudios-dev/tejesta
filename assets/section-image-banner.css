@@ -668,3 +668,16 @@
     color: rgb(var(--color-foreground));
   }
 }
+
+/* Artesanía and Vaquero: invert the fill without changing the frame. */
+@media (hover: hover) and (pointer: fine) {
+  .banner--homepage-image-banner:is([id$="__image_banner_YtLCfF"], [id$="__image_banner_yzfUUK"])
+    .banner__buttons > .button--tejesta-frame:first-child:not(:where(:disabled, [aria-disabled="true"], .disabled)):hover {
+    color: #000;
+  }
+
+  .banner--homepage-image-banner:is([id$="__image_banner_YtLCfF"], [id$="__image_banner_yzfUUK"])
+    .banner__buttons > .button--tejesta-frame:first-child:not(:where(:disabled, [aria-disabled="true"], .disabled)):hover::after {
+    filter: invert(1);
+  }
+}
