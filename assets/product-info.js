@@ -81,6 +81,7 @@ if (!customElements.get('product-info')) {
 
       resetProductFormState() {
         const productForm = this.productForm;
+        this.querySelector('#BIS_trigger')?.removeAttribute('data-variant-id');
         productForm?.toggleSubmitButton(true);
         productForm?.handleErrorMessage();
       }
@@ -174,6 +175,10 @@ if (!customElements.get('product-info')) {
             this.setUnavailable();
             return;
           }
+
+          const restock = this.querySelector('#BIS_trigger');
+          const restockId = html.getElementById('BIS_trigger')?.dataset.variantId;
+          if (restock && restockId === String(variant.id)) restock.dataset.variantId = restockId;
 
           this.updateProductTitle(variant);
           this.updateVariantDetails(html);
