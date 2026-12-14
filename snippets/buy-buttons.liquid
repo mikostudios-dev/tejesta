@@ -125,6 +125,7 @@
               <style>
                 #BIS_trigger { display: none; }
                 body:has(iframe#BIS_frame) button[name="add"]:disabled + #BIS_trigger[data-variant-id] { display: flex; }
+                body:has(iframe#BIS_frame) button[name="add"]:disabled:has(+ #BIS_trigger[data-variant-id]) { display: none; }
               </style>
             {%- endunless -%}
           {%- endif -%}
