@@ -165,7 +165,7 @@
       ],
       "settings": {
         "image_overlay_opacity": 0,
-        "image_height": "full-screen",
+        "image_height": "large",
         "image_behavior": "none",
         "desktop_content_position": "bottom-left",
         "desktop_content_alignment": "left",
