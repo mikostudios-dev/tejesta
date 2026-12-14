@@ -9,6 +9,12 @@
     assign widths = '450, 660, 900, 1320, 1800, 2136, 2400, 3600, 7680'
   endif
 
+  assign fallback_image = section.settings.startup_poster
+  if fallback_image == blank
+    assign first_hero = section.blocks.first
+    assign fallback_image = first_hero.settings.video.preview_image | default: first_hero.settings.image
+  endif
+
   assign fetch_priority = 'auto'
   if section.index == 1
     assign fetch_priority = 'high'
@@ -16,12 +22,13 @@
 -%}
 
 {%- style -%}
-  #TejestaRandomBanner-{{ section.id }} {
-    visibility: hidden;
+  #TejestaRandomBanner-{{ section.id }} .tejesta-hero-poster {
+    object-fit: cover;
+    object-position: center;
   }
 
-  #TejestaRandomBanner-{{ section.id }}.is-ready {
-    visibility: visible;
+  #TejestaRandomBanner-{{ section.id }} .tejesta-hero-poster[hidden] {
+    display: none;
   }
 
   #TejestaRandomBanner-{{ section.id }} .tejesta-random-banner__option {
@@ -60,14 +67,6 @@
   {%- endfor -%}
 {%- endstyle -%}
 
-<noscript>
-  <style>
-    #TejestaRandomBanner-{{ section.id }} {
-      visibility: visible;
-    }
-  </style>
-</noscript>
-
 <div
   id="TejestaRandomBanner-{{ section.id }}"
   class="tejesta-random-banner{% if section.settings.show_text_box == false %} section-color--white{% endif %}"
@@ -91,29 +90,34 @@
       >
         {%- if block.settings.video != blank -%}
           <div class="banner__media banner__media--video media{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-            <template data-hero-video>
-            {{
-              block.settings.video.preview_image
-              | image_url: width: 1920
-              | image_tag:
-                class: 'tejesta-hero-poster',
-                widths: '375, 550, 750, 1100, 1500, 1920',
-                sizes: '100vw',
-                loading: 'eager',
-                fetchpriority: 'high',
-                alt: ''
-            }}
-            {{
-              block.settings.video
-              | video_tag:
-                image_size: '1920x',
-                autoplay: false,
-                preload: 'none',
-                loop: true,
-                controls: false,
-                muted: true,
-                playsinline: true
-            }}
+            {%- if forloop.first and fallback_image != blank -%}
+              {{
+                fallback_image
+                | image_url: width: 1600
+                | image_tag:
+                  class: 'tejesta-hero-poster',
+                  widths: '375, 550, 750, 1100, 1600',
+                  sizes: '100vw',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  alt: ''
+              }}
+            {%- endif -%}
+            {%- liquid
+              assign original_mp4 = block.settings.video.sources | where: 'format', 'mp4' | sort: 'height' | last
+              assign desktop_mp4 = block.settings.video_desktop.sources | where: 'format', 'mp4' | sort: 'height' | last
+              assign mobile_mp4 = block.settings.video_mobile.sources | where: 'format', 'mp4' | sort: 'height' | last
+            -%}
+            <template
+              data-hero-video
+              data-original="{{ original_mp4.url | escape }}"
+              data-desktop="{{ desktop_mp4.url | escape }}"
+              data-mobile="{{ mobile_mp4.url | escape }}"
+              {% if block.settings.video.preview_image != blank %}
+                data-poster="{{ block.settings.video.preview_image | image_url: width: 1100 | escape }}"
+              {% endif %}
+            >
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
             </template>
           </div>
         {%- elsif block.settings.image != blank -%}
@@ -179,7 +183,7 @@
   {%- endfor -%}
 </div>
 
-<script id="TejestaDailyHeroScript-{{ section.id }}" src="{{ 'tejesta-daily-hero.js' | asset_url }}" defer></script>
+<script>{{ 'tejesta-daily-hero.js' | inline_asset_content }}</script>
 <script>
   (() => {
     const section = document.getElementById('TejestaRandomBanner-{{ section.id }}');
@@ -188,54 +192,87 @@
     const options = Array.from(section.querySelectorAll('[data-random-banner-option]'));
     if (!options.length) return;
 
-    const showOption = (selectedOption) => {
-      options.forEach((option) => {
-        const active = option === selectedOption;
-        option.classList.toggle('is-active', active);
-        const template = option.querySelector('template[data-hero-video]');
-        let video = option.querySelector('video');
-        if (!active && video) {
-          video.pause();
-          video.removeAttribute('src');
-          video.querySelectorAll('source').forEach((source) => source.removeAttribute('src'));
-          video.load();
-          video.remove();
-          option.querySelector('.tejesta-hero-poster')?.remove();
-        } else if (active && template && !video) {
-          template.parentNode.appendChild(template.content.cloneNode(true));
-          video = option.querySelector('video');
-          video.muted = true;
-          video.style.opacity = '0';
-          const reveal = () => {
-            if (!video.isConnected || !option.classList.contains('is-active')) return;
-            video.style.opacity = '1';
-            option.querySelector('.tejesta-hero-poster')?.remove();
-          };
-          video.addEventListener('playing', () => {
-            if (video.requestVideoFrameCallback) {
-              video.requestVideoFrameCallback(reveal);
-            } else {
-              requestAnimationFrame(reveal);
-            }
-          }, { once: true });
-          video.play().catch(() => {});
-        }
-      });
+    let poster = section.querySelector('.tejesta-hero-poster');
+    let selected = null;
+    const isMobile = window.matchMedia('(max-width: 749px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const setPoster = (template) => {
+      const media = template.parentNode;
+      if (!poster && template.dataset.poster) {
+        poster = document.createElement('img');
+        poster.className = 'tejesta-hero-poster';
+        poster.alt = '';
+        poster.src = template.dataset.poster;
+      }
+      if (poster) {
+        poster.hidden = false;
+        if (poster.parentNode !== media) media.insertBefore(poster, template);
+      }
     };
 
+    const showOption = (option, force = false) => {
+      if (!option || (option === selected && !force)) return;
+      selected = option;
+      options.forEach((entry) => {
+        entry.classList.toggle('is-active', entry === option);
+        const oldVideo = entry.querySelector('video');
+        if (oldVideo) {
+          oldVideo.pause();
+          oldVideo.removeAttribute('src');
+          oldVideo.load();
+          oldVideo.remove();
+        }
+      });
+
+      const template = option.querySelector('template[data-hero-video]');
+      if (!template) return;
+      setPoster(template);
+      if (reducedMotion.matches) return;
+
+      const original = template.dataset.original;
+      const desktop = template.dataset.desktop;
+      const primary = (isMobile.matches && template.dataset.mobile) || desktop || original;
+      if (!primary) return;
+
+      const video = template.content.firstElementChild.cloneNode(true);
+      video.muted = true;
+      video.style.opacity = '0';
+      let retried = false;
+      const play = (url) => {
+        video.src = url;
+        video.play().catch(() => {});
+      };
+      video.addEventListener('error', () => {
+        if (!video.isConnected || selected !== option) return;
+        if (poster) poster.hidden = false;
+        video.style.opacity = '0';
+        if (!retried && original && primary !== original) {
+          retried = true;
+          play(original);
+        }
+      });
+      video.addEventListener('playing', () => {
+        const reveal = () => {
+          if (!video.isConnected || selected !== option || video.error) return;
+          video.style.opacity = '1';
+          if (poster) poster.hidden = true;
+        };
+        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(reveal);
+        else requestAnimationFrame(reveal);
+      });
+      template.parentNode.appendChild(video);
+      play(primary);
+    };
+
+    reducedMotion.addEventListener?.('change', () => showOption(selected, true));
     if (!window.Shopify || !window.Shopify.designMode) {
-      const selectDaily = () => window.TejestaDailyHero(section, options, showOption);
-      if (window.TejestaDailyHero) {
-        selectDaily();
-      } else {
-        document.getElementById('TejestaDailyHeroScript-{{ section.id }}').addEventListener('load', selectDaily, { once: true });
-      }
+      if (window.TejestaDailyHero) window.TejestaDailyHero(section, options, showOption);
+      else showOption(options[0]);
       return;
     }
 
-    showOption(options.find((option) => option.classList.contains('is-active')) || options[0]);
-    section.classList.add('is-ready');
-
+    showOption(options[0]);
     section.addEventListener('shopify:block:select', (event) => {
       const selectedOption = event.target.closest('[data-random-banner-option]');
       if (selectedOption) showOption(selectedOption);
@@ -252,6 +289,12 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "startup_poster",
+      "label": "Hero loading image",
+      "info": "Shown immediately while the selected video starts."
+    },
     {
       "type": "range",
       "id": "image_overlay_opacity",
@@ -437,6 +480,16 @@
           "info": "Optional. If set, this video is used instead of the image for this hero option."
         },
         {
+          "type": "video",
+          "id": "video_desktop",
+          "label": "Optimized desktop video"
+        },
+        {
+          "type": "video",
+          "id": "video_mobile",
+          "label": "Optimized mobile video"
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "Fallback image"
@@ -534,4 +587,3 @@
   ]
 }
 {% endschema %}
-

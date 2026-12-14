@@ -16,6 +16,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/web-hq-tejesta-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-01-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-01-mobile.mp4",
             "heading": "",
             "heading_size": "h0",
             "text": "",
@@ -29,6 +31,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/the-portrait-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-02-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-02-mobile.mp4",
             "heading": "",
             "heading_size": "h0",
             "text": "",
@@ -42,6 +46,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/hero-1-horizontal-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-03-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-03-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -56,6 +62,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/hero-2-horizontal-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-04-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-04-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -70,6 +78,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/house-call-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-05-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-05-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -84,6 +94,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/running-lines-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-06-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-06-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -98,6 +110,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/tejesta-mexico-fall-2024-no-logo-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-07-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-07-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -112,6 +126,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/tejesta-chasing-eyes-hq-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-08-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-08-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -126,6 +142,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/tejesta-pure-pulp-hq-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-09-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-09-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
@@ -140,6 +158,8 @@
           "type": "hero_option",
           "settings": {
             "video": "shopify://files/videos/the-audition-web.mp4",
+            "video_desktop": "shopify://files/videos/tejesta-hero-dec26-10-desktop.mp4",
+            "video_mobile": "shopify://files/videos/tejesta-hero-dec26-10-mobile.mp4",
             "image": "shopify://shop_images/HERO_NINETYrv.png",
             "heading": "",
             "heading_size": "h0",
