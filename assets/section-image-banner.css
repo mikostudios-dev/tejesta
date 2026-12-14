@@ -650,12 +650,17 @@
     letter-spacing: 0;
   }
 
+  .banner--homepage-image-banner .banner__box:has(> .banner__heading-logo--artesania, > .banner__heading-logo--vaquero) {
+    min-width: 0;
+  }
+
   .banner--homepage-image-banner .banner__heading-logo--artesania {
-    width: min(28rem, 90vw);
+    width: min(22rem, 100%);
   }
 
   .banner--homepage-image-banner .banner__heading-logo--vaquero {
-    width: min(25rem, 80vw); filter: brightness(0);
+    width: min(20rem, 100%);
+    filter: brightness(0);
   }
 
   .banner--homepage-image-banner.banner--mobile-bottom .button--tejesta-frame-light {
