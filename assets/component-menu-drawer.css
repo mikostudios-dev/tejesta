@@ -413,6 +413,7 @@ header-drawer .menu-drawer--jon .menu-drawer__navigation {
   font-size: 1.7rem;
   line-height: 1.2;
   margin-bottom: 1.2rem;
+  margin-left: 4px;
 }
 .menu-drawer--jon .menu-drawer__subscribe-field {
   min-height: 4.5rem;
