@@ -31,13 +31,7 @@
 {%- endunless -%}
 {%- if card_product and card_product != empty -%}
   {%- liquid
-    assign card_variant = null
-    for variant in card_product.variants
-      if variant.inventory_management != 'shopify' or variant.inventory_quantity > 0
-        assign card_variant = variant
-        break
-      endif
-    endfor
+    assign card_variant = card_product.first_available_variant | default: card_product.variants.first
 
     assign ratio = 1
     if card_product.featured_media and media_aspect_ratio == 'portrait'
