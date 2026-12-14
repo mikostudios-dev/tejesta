@@ -100,7 +100,6 @@
         endfor
       endif
     -%}
-    {%- if matched_variant.inventory_management != 'shopify' or matched_variant.inventory_quantity > 0 -%}
     <input
       type="radio"
       id="{{ input_id }}"
@@ -130,7 +129,6 @@
       {%- endif -%}
       <span class="visually-hidden">{{ escaped_value }}</span>
     </label>
-    {%- endif -%}
   {%- elsif picker_type == 'swatch' -%}
     {%- capture help_text -%}
       <span class="visually-hidden">{{ escaped_value }}</span>
