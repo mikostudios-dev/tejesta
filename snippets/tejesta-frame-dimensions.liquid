@@ -50,7 +50,7 @@
   {%- assign diagram_url = diagram | prepend: 'tejesta-frame-dimensions-' | append: '.png' | asset_url -%}
   <figure class="tejesta-frame-dimensions" style="margin: 1.5rem 0 0;">
     <a href="{{ diagram_url | escape }}" aria-label="{{ diagram_alt | prepend: 'View full-size diagram. ' | escape }}">
-      <img src="{{ diagram_url | escape }}" alt="{{ diagram_alt | escape }}" width="{{ diagram_width }}" height="{{ diagram_height }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;">
+      <img src="{{ diagram_url | escape }}" alt="{{ diagram_alt | escape }}" width="{{ diagram_width }}" height="{{ diagram_height }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border: 0;">
     </a>
   </figure>
 {%- endif -%}
