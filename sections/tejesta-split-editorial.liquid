@@ -1,8 +1,30 @@
+{%- liquid
+  assign editorial_key = section.id | split: '__' | last
+  assign editorial_wordmark = blank
+  if template.name == 'index'
+    case editorial_key
+      when 'split_sun_editorial'
+        assign editorial_wordmark = 'tejesta-sun-wordmark.svg'
+        assign wordmark_width = 251
+        assign wordmark_height = 116
+        assign wordmark_display_width = '10rem'
+      when 'split_optical_editorial'
+        assign editorial_wordmark = 'tejesta-optical-wordmark.svg'
+        assign wordmark_width = 376
+        assign wordmark_height = 114
+        assign wordmark_display_width = '15rem'
+    endcase
+  endif
+-%}
 {%- style -%}
   #TejestaEditorial-{{ section.id }} { background:rgb(var(--color-background)); color:rgb(var(--color-foreground)); }
   #TejestaEditorial-{{ section.id }} .tejesta-split-editorial__grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   #TejestaEditorial-{{ section.id }} .tejesta-split-editorial__content { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(3rem,6vw,10rem); text-align:center; }
   #TejestaEditorial-{{ section.id }} h2 { font-family:'TEJESTA Louize Display',var(--font-heading-family); font-size:clamp(2.8rem,2.8vw,4.2rem); font-weight:400; margin:0 0 2.4rem; }
+  {% if editorial_wordmark != blank %}
+    #TejestaEditorial-{{ section.id }} h2 { width:min({{ wordmark_display_width }}, 100%); }
+    #TejestaEditorial-{{ section.id }} .tejesta-split-editorial__wordmark { display:block; width:100%; height:auto; }
+  {% endif %}
   #TejestaEditorial-{{ section.id }} .tejesta-split-editorial__copy { max-width:42rem; font-size:1.5rem; line-height:1.5; }
   #TejestaEditorial-{{ section.id }} .tejesta-split-editorial__copy p { margin:0; }
   #TejestaEditorial-{{ section.id }} .tejesta-split-editorial__button { margin-top:3rem; --tejesta-frame-button-width:18rem; --tejesta-frame-button-height:4.3rem; --tejesta-frame-button-padding:0 2rem; --tejesta-frame-button-font-size:1.4rem; }
@@ -24,7 +46,13 @@
 <section id="TejestaEditorial-{{ section.id }}" class="color-{{ section.settings.color_scheme }} gradient" aria-labelledby="TejestaEditorialHeading-{{ section.id }}">
   <div class="tejesta-split-editorial__grid">
     <div class="tejesta-split-editorial__content">
-      <h2 id="TejestaEditorialHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <h2 id="TejestaEditorialHeading-{{ section.id }}">
+        {%- if editorial_wordmark != blank -%}
+          <img class="tejesta-split-editorial__wordmark" src="{{ editorial_wordmark | asset_url }}" width="{{ wordmark_width }}" height="{{ wordmark_height }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+        {%- else -%}
+          {{ section.settings.heading | escape }}
+        {%- endif -%}
+      </h2>
       {% if section.settings.text != blank %}<div class="tejesta-split-editorial__copy rte">{{ section.settings.text }}</div>{% endif %}
       {% if section.settings.button_label != blank and section.settings.button_link != blank %}<a class="button--tejesta-frame tejesta-split-editorial__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>{% endif %}
     </div>
