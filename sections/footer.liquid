@@ -29,6 +29,35 @@
     filter: brightness(0);
   }
 
+  @media screen and (max-width: 749px) {
+    .tejesta-footer__grid {
+      grid-template-columns: minmax(max-content, 1fr) max-content minmax(0, 1fr);
+      column-gap: clamp(1rem, 3.5vw, 2.2rem);
+    }
+
+    .tejesta-footer__list a {
+      display: flex;
+      align-items: center;
+      min-height: 2.8rem;
+    }
+
+    .tejesta-footer__newsletter {
+      grid-column: 3;
+      align-self: center;
+      min-width: 0;
+    }
+
+    .tejesta-footer__cactus {
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .tejesta-footer__cactus img {
+      position: static;
+      transform: none;
+    }
+  }
+
   @media screen and (min-width: 750px) {
     .tejesta-footer__cactus {
       width: 124px;
