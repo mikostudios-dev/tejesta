@@ -10,7 +10,30 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
+  .tejesta-footer__cactus {
+    position: relative;
+    height: 155px;
+    width: 110px;
+    max-width: 100%;
+    pointer-events: none;
+  }
+
+  .tejesta-footer__cactus img {
+    position: absolute;
+    bottom: 22px;
+    left: 48px;
+    transform: translateX(-50%);
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: brightness(0);
+  }
+
   @media screen and (min-width: 750px) {
+    .tejesta-footer__cactus {
+      width: 124px;
+    }
+
     .footer {
       margin-top: {{ section.settings.margin_top }}px;
     }
@@ -55,8 +78,8 @@
       </nav>
 
       <div class="tejesta-footer__newsletter">
-        <div role="img" aria-label="TEJESTA" style="width: 120px; max-width: 100%;">
-          <img src="{{ 'tejesta-footer-cactus.svg' | asset_url }}" alt="" width="612" height="792" loading="lazy" style="display: block; width: 100%; height: auto; filter: brightness(0); transform-origin: 50% 83.3%; transform: scale(1.35); pointer-events: none;">
+        <div role="img" aria-label="TEJESTA" class="tejesta-footer__cactus">
+          <img src="{{ 'tejesta-footer-cactus.svg' | asset_url }}" alt="" width="416" height="546" loading="lazy">
         </div>
       </div>
     </div>
